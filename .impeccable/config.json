@@ -134,6 +134,42 @@
         "value": "young serif",
         "createdAt": "2026-11-19T23:49:09.322Z",
         "reason": "pagine/ProposteCarattere.html è la pagina di confronto delle alternative a Bodoni Moda, documentata in MODIFICHE.md: font fuori sistema per scelta"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pagine/CaroselloZenzerino.html"
+        ],
+        "createdAt": "2026-11-30T09:56:55.664Z",
+        "reason": "Claude: DESIGN.md 'Casella del giorno' — numero Bodoni 180px che riempie la casella da 270px e fascia a filo, stesso componente di PostProgramma.html; scelta del sistema, non un difetto"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pagine/PostGiostra.html"
+        ],
+        "createdAt": "2026-11-30T10:26:09.961Z",
+        "reason": "Claude: copia dell'impaginazione di PostPista.html; l'unico bordo è la linea sopra i fatti (border-top con 22px di spazio), voluta dal design system"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pagine/WhatsApp-5dicembre.html"
+        ],
+        "createdAt": "2026-12-01T15:33:43.834Z",
+        "reason": "Claude: casella del giorno (numero che riempie la casella, componente di DESIGN.md) e righe del programma separate da filetti orizzontali con 22px sopra e sotto; nessun contenitore chiuso"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pagine/Targhetta-Sponsor.html"
+        ],
+        "createdAt": "2026-12-15T10:32:17.525Z",
+        "reason": "Claude: tutti i testi stanno a 18 mm dal bordo del foglio (15 mm dal taglio); le caselle bianche contengono solo loghi, senza testo"
       }
     ]
   }

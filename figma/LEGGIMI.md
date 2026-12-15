@@ -7,22 +7,24 @@ Il plugin in `plugin/` costruisce dentro un file Figma tutto il necessario per p
 - **Stili di colore** `Motta/verde-loggia`, `Motta/rosso`, … : i dieci colori del sistema.
 - **Stili di testo** `Motta/titolo-l`, `Motta/frase`, `Motta/info`, … : Bodoni Moda e Archivo con le misure giuste.
 - **Pagina "Motta Natalè · Componenti":**
-  - le 18 tessere;
+  - le 20 tessere;
   - le otto versioni del marchio (quattro su due righe, quattro su una riga);
   - l'albero e la stella;
   - le illustrazioni: pattino, panettone, i due corridori.
-- **Pagina "Motta Natalè · Template":** 23 post a misura reale, con testi modificabili e livelli con il nome di cosa contengono:
+- **Una pagina per ogni tipo di contenuto**, con post a misura reale, testi modificabili e livelli con il nome di cosa contengono:
   - Annuncio;
   - Programma (4 pagine);
   - Push Day, 5 dicembre (5 pagine, con il filo di lampadine);
   - Il giorno, esempio sul 12 dicembre (3 pagine, con la fascia di tessere);
-  - Storia;
+  - Storie;
   - Pista di pattinaggio;
-  - Botteghe: copertina, scheda e articolo;
+  - Giostra dei cavalli;
+  - Botteghe: copertina, scheda e articolo; sotto, i 4 caroselli con i 40 negozi già scritti (mancano le foto);
   - Sponsor;
   - Offerto da;
   - Caccia a Zenzerino;
-  - Smaltiamo il panettone: post e storia.
+  - Smaltiamo il panettone: post e storia;
+  - Auguri: Natale e buon anno, post e storia.
 
 ## Come si avvia (una volta sola)
 
@@ -31,9 +33,9 @@ I plugin "in sviluppo" funzionano solo nell'**app desktop di Figma**, non dal br
 1. Scarica l'app desktop da figma.com/downloads e accedi.
 2. Crea un nuovo file di design, per esempio "Motta Natalè 2026".
 3. Dal menu: **Plugins → Development → Import plugin from manifest…** e scegli il file `figma/plugin/manifest.json` di questo progetto.
-4. Avvia il plugin: **Plugins → Development → Motta Natalè – template**.
+4. Avvia il plugin: **Plugins → Development → Motta Natalè – template → Crea tutto (file nuovo)**.
 
-In qualche secondo compaiono le due pagine. Se manca un font, in basso compare un avviso e il plugin usa un sostituto. Bodoni Moda e Archivo sono su Google Fonts e Figma li ha già.
+In qualche secondo compaiono le pagine. Se manca un font, in basso compare un avviso e il plugin usa un sostituto. Bodoni Moda e Archivo sono su Google Fonts e Figma li ha già.
 
 **Bodoni Moda robusto: installa prima i font.** Il Bodoni Moda di Figma (da Google Fonts) ha solo l'asse del peso e disegna sempre la versione da titolo, con linee troppo sottili. Per questo il plugin usa **Bodoni Moda 11pt**, una versione fissata alla dimensione ottica robusta, che va installata sul computer:
 1. apri la cartella `design-system/font/`;
@@ -42,7 +44,33 @@ In qualche secondo compaiono le due pagine. Se manca un font, in basso compare u
 
 Se il plugin non trova Bodoni Moda 11pt, usa il Bodoni Moda di Figma e te lo segnala con un avviso. Gli stili di testo `Motta/…` già creati si aggiornano al nuovo font, e con loro i template già fatti.
 
-Il plugin si avvia **una volta per file**: ogni avvio aggiunge due pagine nuove. Gli stili, invece, vengono aggiornati e non duplicati.
+"Crea tutto" si avvia **una volta per file**: ogni avvio aggiunge tutte le pagine di nuovo. Gli stili, invece, vengono aggiornati e non duplicati.
+
+**File già fatto con una versione precedente** (con la pagina unica "Template"): usa **Aggiorna questo file**.
+- Sposta ogni cornice della pagina Template nella pagina del suo tipo, riconoscendola dal nome. Le modifiche già fatte (orari, testi, foto) restano.
+- Poi aggiunge solo quello che manca: gli auguri e i 40 negozi.
+- Se la pagina Template resta vuota la cancella. Le cornici rinominate a mano restano lì e il plugin lo segnala.
+- Si può rilanciare: non duplica niente.
+- Se nel menu non vedi i comandi nuovi, reimporta `figma/plugin/manifest.json`.
+
+## Contenuti nuovi in un file già in uso
+
+I comandi che iniziano con **Nuovo:** non toccano niente di quello che c'è già. Creano le cornici in una pagina "Motta Natalè · Nuovi – <data>", e se la pagina esiste le mettono sotto. Da lì le sposti dove vuoi e poi cancelli la pagina.
+- **Nuovo: carosello Zenzerino**: 6 pagine (copertina della caccia, le tre versioni di Zenzerino in foto, Angela a colori, "Come si fa").
+- **Nuovo: post giostra dei cavalli**: un post come quello della pista. Se nel file manca l'illustrazione della giostra, la aggiunge in fondo alla pagina Componenti.
+- **Nuovo: carosello sabato 12 dicembre**: copertina, pomeriggio dei bambini (dalle 15.00), concerto di Natale (ore 17.00) con il logo dell'Orchestra di Fiati della Livenza in una casella bianca.
+- **Nuovo: caroselli dei giorni (6, 8, 19, 20, 23, 24)**: un carosello per giorno, ognuno nella sua pagina "Motta Natalè · <giorno>". Se la pagina c'è già, il carosello va sotto quello che contiene. I testi sono in `figma/sorgente/giorni.json`.
+- **Nuovo: carosello sabato 19 dicembre (con il fuoco)**: solo il carosello del 19, con la tessera del fuoco nella pagina dello spettacolo. Serve se hai già creato i giorni prima che ci fosse il simbolo. Se nel file manca la tessera, la aggiunge in fondo alla pagina Componenti.
+- **Nuovo: carosello mercoledì 23 dicembre (con il percorso)**: come sopra, per il 23, con la pagina delle tappe.
+- **Nuovo: carosello giovedì 24 dicembre (con Babbo Natale)**: come sopra, per il 24, con la tessera di Babbo Natale che scende nella pagina della discesa.
+- **Nuovo: copertine delle storie in evidenza**: le 12 copertine 1080×1080, una per giorno del programma, nella pagina "Motta Natalè · Storie in evidenza" (due righe da sei). Se la pagina c'è già, vanno sotto. Per esportarle: PNG, 1x.
+
+## I 40 negozi (pagina Botteghe)
+
+- Una riga per ogni carosello (8, 15, 22 e 29 dicembre), con copertina, schede e articoli già scritti.
+- Mancano solo le foto: si mettono come al punto 4 qui sotto.
+- Le cornici che finiscono con "testo da confermare" hanno un testo preso da fonti online: va fatto controllare al negozio.
+- I testi si cambiano in `figma/sorgente/botteghe.json`. Dopo la modifica si rigenera il plugin con lo script (vedi in fondo), oppure si corregge direttamente in Figma.
 
 ## Come si fa un post nuovo
 

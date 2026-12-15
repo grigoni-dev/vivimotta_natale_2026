@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaroselloZenzerino</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<style>
+/* Carosello della caccia a Zenzerino, 6 pagine: la copertina della caccia, le tre versioni di Zenzerino in foto
+   (come l'articolo delle botteghe, con Zenzerino nell'angolo al posto del numero), Angela a colori (come la scheda bottega) e "Come si fa" (come il programma). */
+.cz{background:var(--verde-loggia);color:var(--panna)}
+.cz .griglia{left:0;top:0}
+.cz .testo{left:var(--mezza);top:1110px;width:740px}
+.cz .titolo-l{font-size:96px;white-space:nowrap}
+.cz .corpo{margin-top:12px}
+
+.ft{background:var(--panna)}
+.ft .foto{left:0;top:0;width:1080px;height:1080px;display:flex;align-items:center;justify-content:center}
+.ft .fascia{left:0;right:0;bottom:0;height:270px;background:var(--verde-loggia);color:var(--panna);padding:44px 310px 0 var(--mezza)}
+.ft .info{color:var(--ocra);margin-top:16px}
+.ft .angolo{right:0;bottom:0;width:270px;height:270px}
+
+/* Pagina dell'artista: come la scheda bottega, su azzurro (la tessera di Zenzerino ha il fondo rosa); Zenzerino al posto del numero. */
+.ar{background:var(--azzurro);color:var(--inchiostro)}
+.ar .titolo-l{left:var(--mezza);top:198px;color:var(--verde-loggia)}
+.ar .sotto{left:var(--mezza);top:310px;color:var(--inchiostro)}
+.ar .finestra{left:var(--casella);top:432px;width:540px;height:648px;background:var(--panna);align-items:center}
+.ar .angolo{left:675px;top:432px;width:270px;height:270px}
+.ar .profilo{left:705px;top:737px;width:340px}
+.ar .fascia{left:0;right:0;bottom:0;height:270px;background:var(--verde-loggia);color:var(--panna);padding:44px var(--mezza) 0}
+.ar .fascia .corpo{max-width:900px}
+.ar .segnaposto{margin-top:160px}
+
+.cf{background:var(--verde-loggia);color:var(--panna)}
+.cf .titolo-l{left:var(--mezza);top:205px}
+.cf .sotto{left:var(--mezza);top:315px;color:var(--ocra)}
+.cf .riga{left:0;width:1080px;height:270px;display:flex;align-items:center}
+.cf .num{width:270px;height:270px;flex:none;display:flex;align-items:center;justify-content:center}
+.cf .num span{font-family:var(--font-numeri);font-weight:900;font-size:180px;line-height:.8;letter-spacing:-.03em}
+.cf .cosa{margin-left:44px;width:698px}
+.cf .nome-evento{font-family:var(--font-numeri);font-weight:800;font-size:58px;line-height:1.02;letter-spacing:-.01em}
+.cf .cosa .nota{font-size:28px;margin-top:14px}
+.cf .piede{left:var(--mezza);bottom:52px;color:var(--ocra)}
+
+.segnaposto{font:800 22px/1.3 var(--font-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--verde-loggia);text-align:center}
+/* Esportazione: con #p1 … #p6 nell'indirizzo si vede solo quella pagina, a misura reale. */
+body:has(.foglio:target) .foglio:not(:target){display:none}
+</style>
+</head>
+<body>
+<div style="display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start">
+
+<div class="foglio" id="p1"><div class="cornice"><div class="post cz">
+  <div class="abs griglia" id="caccia" aria-label="Griglia di tessere con Zenzerino nascosto"></div>
+  <div class="abs testo">
+    <h1 class="titolo-l">Dov'è Zenzerino?</h1>
+    <p class="corpo">Trovalo qui sopra, poi cercalo nelle vetrine delle botteghe di Motta.</p>
+  </div>
+  <img class="abs" src="../design-system/marchio/marchio-panna-ocra.svg" alt="Motta Natalè" style="right:var(--mezza);bottom:40px;width:205px">
+</div></div></div>
+
+<div class="foglio" id="p2"><div class="cornice"><div class="post ft">
+  <div class="abs foto"><p class="segnaposto">Zenzerino, versione 1 di 3<br>foto quadrata, a tutta pagina</p></div>
+  <div class="abs fascia">
+    <h2 class="titolo-m">Lo trovi così</h2>
+    <p class="info">Nelle vetrine del centro</p>
+  </div>
+  <div class="abs casella angolo"><img src="../design-system/tessere/zenzerino.svg" alt=""></div>
+</div></div></div>
+
+<div class="foglio" id="p3"><div class="cornice"><div class="post ft">
+  <div class="abs foto"><p class="segnaposto">Zenzerino, versione 2 di 3<br>foto quadrata, a tutta pagina</p></div>
+  <div class="abs fascia">
+    <h2 class="titolo-m">O così</h2>
+    <p class="info">In tre versioni diverse</p>
+  </div>
+  <div class="abs casella angolo"><img src="../design-system/tessere/zenzerino.svg" alt=""></div>
+</div></div></div>
+
+<div class="foglio" id="p4"><div class="cornice"><div class="post ft">
+  <div class="abs foto"><p class="segnaposto">Zenzerino, versione 3 di 3<br>foto quadrata, a tutta pagina</p></div>
+  <div class="abs fascia">
+    <h2 class="titolo-m">E anche così</h2>
+    <p class="info">Quanti ne trovi?</p>
+  </div>
+  <div class="abs casella angolo"><img src="../design-system/tessere/zenzerino.svg" alt=""></div>
+</div></div></div>
+
+<div class="foglio" id="p5"><div class="cornice"><div class="post ar">
+  <img class="abs marchio" src="../design-system/marchio/marchio-verde.svg" alt="Motta Natalè">
+  <h2 class="abs titolo-l">Angela a colori</h2>
+  <p class="abs frase sotto">l'artista che ha disegnato Zenzerino</p>
+  <div class="abs arco finestra"><p class="segnaposto">Foto di Angela<br>o di un suo disegno</p></div>
+  <div class="abs casella angolo"><img src="../design-system/tessere/zenzerino.svg" alt=""></div>
+  <p class="abs nota profilo">@profiloinstagram</p>
+  <div class="abs fascia"><p class="corpo">Due righe su Angela: chi è, cosa disegna, dove trovare i suoi lavori.</p></div>
+</div></div></div>
+
+<div class="foglio" id="p6"><div class="cornice"><div class="post cf">
+  <img class="abs marchio" src="../design-system/marchio/marchio-panna-ocra.svg" alt="Motta Natalè">
+  <h2 class="abs titolo-l">Come si fa</h2>
+  <p class="abs frase sotto">a giocare con Zenzerino</p>
+  <div class="abs riga" style="top:405px"><div class="num" style="background:var(--rosso)"><span>1</span></div>
+    <div class="cosa"><p class="nome-evento">Cercalo in vetrina</p><p class="nota">Si nasconde nelle botteghe del centro di Motta.</p></div></div>
+  <div class="abs riga" style="top:675px"><div class="num" style="background:var(--ocra);color:var(--verde-loggia)"><span>2</span></div>
+    <div class="cosa"><p class="nome-evento">Fai una storia</p><p class="nota">Una foto o un video con Zenzerino e la vetrina.</p></div></div>
+  <div class="abs riga" style="top:945px"><div class="num" style="background:var(--azzurro);color:var(--verde-loggia)"><span>3</span></div>
+    <div class="cosa"><p class="nome-evento">Taggaci</p><p class="nota">Scrivi @associazione_vivimotta nella storia.</p></div></div>
+  <p class="abs nota piede">Le vostre storie le ricondividiamo · #mottanatale</p>
+</div></div></div>
+
+</div>
+<p class="didascalia">Carosello Caccia a Zenzerino (1° dicembre), 6 pagine. Le foto delle tre versioni e di Angela si mettono in Figma. PNG in <code>post/</code> per le pagine 1 e 6: si riesportano con #p1 e #p6.</p>
+<script>
+// Stessa griglia del template della caccia: nessuna tessera accanto a una uguale o con lo stesso fondo.
+const fondo={abete:"p",caramella:"p",corona:"p",righe:"p",stella:"v",bastoncino:"v",fiocco:"v",portici:"o",regalo:"o",onda:"a",candela:"r",stellina:"r",pois:"R",pallina:"R",campana:"R"};
+const nomi=Object.keys(fondo);
+let seme=11;const caso=()=>(seme=(seme*48271)%2147483647)/2147483647;
+const Z=37, celle=[];
+for(let i=0;i<64;i++){
+  if(i===Z){celle.push("zenzerino");continue}
+  const vicini=[i%8?celle[i-1]:null,i>=8?celle[i-8]:null].filter(Boolean);
+  const bg=n=>n==="zenzerino"?"r":fondo[n];
+  let n;do{n=nomi[Math.floor(caso()*nomi.length)]}while(vicini.some(v=>v===n||bg(v)===bg(n))||(i===Z+1&&bg(n)==="r")||(i===Z+8&&bg(n)==="r"));
+  celle.push(n);
+}
+document.getElementById("caccia").innerHTML=celle.map(n=>`<div class="casella"><img src="../design-system/tessere/${n}.svg" alt=""></div>`).join("");
+</script>
+</body>
+</html>

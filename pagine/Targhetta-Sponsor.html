@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Targhetta Sponsor</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<script>
+// Tre uscite dallo stesso file: A4 verticale (normale), #orizzontale (A4 orizzontale) e #post (Instagram 1080×1350).
+var f=location.hash.slice(1);
+if(f==="orizzontale"||f==="post")document.documentElement.classList.add("f-"+f);
+</script>
+<style>
+/* Targhetta A4 verticale per le installazioni in piazza: ringrazia gli sponsor del Natale.
+   210×297 mm con 3 mm di abbondanza per lato: il foglio è 216×303 mm; margine di sicurezza 15 mm dal taglio.
+   Come il post sponsor: fondo verde-loggia, marchio panna-ocra, titolo panna; i loghi su caselle bianche, tessere in alto e in basso. */
+@page{size:216mm 303mm;margin:0}
+.tg{--t:36mm; /* tessera: 6 nella larghezza del foglio */
+  --sx:18mm; --lg:180mm;
+  width:216mm;height:303mm;position:relative;overflow:hidden;background:var(--verde-loggia);color:var(--panna);flex:none;zoom:.75;
+  box-shadow:0 1px 2px rgba(43,32,25,.12),0 8px 24px rgba(43,32,25,.10)}
+@media print{html,body{background:none;padding:0}.tg{zoom:1;box-shadow:none}.didascalia{display:none}}
+.tg .fascia{left:0;width:216mm;display:grid;grid-template-columns:repeat(6,var(--t));grid-auto-rows:var(--t)}
+.tg .fascia.su{top:0}
+.tg .fascia.giu{bottom:0}
+.tg .marchio-g{left:var(--sx);top:44mm;width:48mm}
+.tg .titolo{left:var(--sx);top:72mm;width:var(--lg);white-space:nowrap;font-family:var(--font-numeri);font-weight:800;font-size:14.5mm;line-height:.98;letter-spacing:-.015em}
+.tg .frase{left:var(--sx);top:89mm;width:var(--lg);font-family:var(--font-numeri);font-style:italic;font-weight:500;font-size:7.2mm;line-height:1.15;color:var(--ocra)}
+/* Caselle bianche su due livelli: l1 grande a tutta larghezza, sotto tre l3 uguali affiancate. Logo al 70% al massimo, senza ritocchi né contorni. */
+.tg .loghi{left:var(--sx);top:104mm;width:var(--lg);display:grid;grid-template-columns:1fr 1fr 1fr;gap:5mm}
+.tg .loghi div{background:var(--bianco);display:flex;align-items:center;justify-content:center}
+.tg .loghi .l1{grid-column:1/-1;height:90mm}
+.tg .loghi .l3{height:50mm}
+.tg .loghi img{max-width:70%;max-height:70%;display:block}
+.tg .loghi .l3 img{max-width:78%;max-height:62%}
+.tg .piede{left:var(--sx);width:var(--lg);top:259mm;display:flex;justify-content:space-between;align-items:baseline}
+.tg .piede .info{font-size:4.6mm;color:var(--ocra)}
+.tg .piede .nota{font-size:4.2mm}
+/* ---- A4 orizzontale: 297×210 mm + 3 mm, foglio 303×216 mm. Testi a sinistra, loghi 2×2 a destra, tessere sopra e sotto. ---- */
+.f-orizzontale .tg{width:303mm;height:216mm;--t:37.875mm}
+.f-orizzontale .tg .fascia{width:303mm;grid-template-columns:repeat(8,var(--t))}
+.f-orizzontale .tg .fascia div:nth-child(n+7),.f-post .tg .fascia div:nth-child(n+7){display:flex}
+.f-orizzontale .tg .marchio-g{top:50mm;width:44mm}
+.f-orizzontale .tg .titolo{top:78mm;width:108mm;white-space:normal;font-size:13.5mm}
+.f-orizzontale .tg .frase{top:110mm;width:104mm;font-size:6.6mm}
+.f-orizzontale .tg .loghi{left:136mm;top:46mm;width:149mm;gap:5mm}
+.f-orizzontale .tg .loghi .l1{height:76mm}
+.f-orizzontale .tg .loghi .l3{height:43mm}
+.f-orizzontale .tg .piede{top:154mm;width:108mm;flex-direction:column;gap:2mm}
+/* ---- Post Instagram 1080×1350: come il post sponsor, marchio in alto, loghi 2×2, tessere in fondo. ---- */
+.f-post body,.f-post .foglio{padding:0;margin:0;background:none;display:block}
+.f-post .didascalia{display:none}
+.f-post .tg{width:1080px;height:1350px;zoom:1;box-shadow:none;--t:135px;--sx:67.5px;--lg:945px}
+.f-post .tg .fascia{width:1080px;grid-template-columns:repeat(8,var(--t))}
+.f-post .tg .fascia.su{display:none}
+.f-post .tg .marchio-g{left:67.5px;top:54px;width:230px}
+.f-post .tg .titolo{top:205px;font-size:96px;white-space:normal}
+.f-post .tg .frase{top:420px;font-size:44px}
+.f-post .tg .loghi{top:500px;gap:20px}
+.f-post .tg .loghi .l1{height:320px}
+.f-post .tg .loghi .l3{height:210px}
+.f-post .tg .piede{top:1132px}
+.f-post .tg .piede .info{font-size:30px}
+.f-post .tg .piede .nota{font-size:28px}
+.tg .fascia div:nth-child(n+7){display:none}
+</style>
+</head>
+<body>
+<div class="foglio">
+<div class="tg">
+  <div class="abs fascia su" aria-hidden="true">
+    <div class="casella"><img src="../design-system/tessere/regalo.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/campana.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/abete.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/cupola.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/stellina.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/portici.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/onda.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/pallina.svg" alt=""></div>
+  </div>
+  <img class="abs marchio-g" src="../design-system/marchio/marchio-panna-ocra.svg" alt="Motta Natalè">
+  <h1 class="abs titolo">Grazie ai nostri sponsor</h1>
+  <p class="abs frase" id="frase">che sostengono il Natale nel centro di Motta</p>
+  <!-- Due livelli secondo il contributo (gli importi non si pubblicano): VRG grande in alto, sotto gli altri tre alla pari. -->
+  <div class="abs loghi">
+    <div class="l1"><img src="../assets/sponsor/vrg-impianti.png" alt="VRG Impianti"></div>
+    <div class="l3"><img src="../assets/sponsor/doc-elementi.png" alt="Doc Elementi per mobili"></div>
+    <div class="l3"><img src="../assets/sponsor/fratelli-bergamo.png" alt="Fratelli Bergamo automobili"></div>
+    <div class="l3"><img src="../assets/sponsor/ottica-tmc-ritagliato.jpg" alt="Ottica &amp; Optometria TMC"></div>
+  </div>
+  <div class="abs piede"><span class="info">@associazione_vivimotta</span><span class="nota">#mottanatale</span></div>
+  <div class="abs fascia giu" aria-hidden="true">
+    <div class="casella"><img src="../design-system/tessere/onda.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/pallina.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/corona.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/candela.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/regalo.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/pois.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/stellina.svg" alt=""></div>
+    <div class="casella"><img src="../design-system/tessere/portici.svg" alt=""></div>
+  </div>
+</div>
+<script>
+// Il formato di stampa orizzontale va aggiunto dopo il CSS, altrimenti vince l'@page verticale.
+if(document.documentElement.classList.contains("f-orizzontale")){const st=document.createElement("style");st.textContent="@page{size:303mm 216mm;margin:0}";document.head.appendChild(st);}</script>
+<p class="didascalia">Targhetta A4 per le installazioni (210×297 mm con 3 mm di abbondanza), ridotta. PDF di stampa: <code>stampa/Targhetta-Sponsor-A4.pdf</code>; con #orizzontale <code>stampa/Targhetta-Sponsor-A4-orizzontale.pdf</code>; con #post il PNG <code>post/sponsor-grazie.png</code>.</p>
+</div>
+</body>
+</html>

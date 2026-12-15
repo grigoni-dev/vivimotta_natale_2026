@@ -55,7 +55,9 @@ function caroselloGiorno(g) {
   ${marchio}
   <div class="abs casella giorno" style="background:var(${g.colore});color:var(${g.inchiostro})"><span class="m">${g.sigla}</span><span class="n">${g.numero}</span></div>
   ${alto(i + 1)}
-  <div class="abs blocco">
+  ${m.logo ? `<div class="abs logo"><img src="${m.logo}" alt="${m.logoAlt || ""}"></div>` : ""}
+  ${m.simbolo ? `<div class="abs casella simbolo"><img src="../design-system/tessere/${m.simbolo}.svg" alt=""></div>` : ""}
+  <div class="abs blocco${m.logo || m.simbolo ? " con-logo" : ""}">
     <p class="ora${m.parole ? " parole" : ""}"><em>${m.pre}</em><b>${m.ora}</b></p>
     <div class="testo">
       <h2 class="titolo-l">${m.titolo}</h2>
@@ -68,4 +70,13 @@ function caroselloGiorno(g) {
 </div></div>`).join("");
 
   document.getElementById("pagine").innerHTML = copertina + interne + `<p class="didascalia">${g.didascalia}</p>`;
+  // Esportazione: con #png1, #png2, … nell'indirizzo resta solo quella pagina, a misura reale (Chrome headless --screenshot).
+  const k = location.hash.match(/^#png(\d+)$/);
+  if (k) {
+    const c = document.querySelectorAll("#pagine .cornice")[k[1] - 1];
+    document.body.style.cssText = "padding:0;margin:0;background:none";
+    document.getElementById("pagine").replaceChildren(c);
+    c.style.cssText = "width:1080px;height:1350px;box-shadow:none";
+    c.querySelector(".post").style.transform = "none";
+  }
 }

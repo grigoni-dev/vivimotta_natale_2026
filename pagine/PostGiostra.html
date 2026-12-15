@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostGiostra</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<style>
+/* Giostra dei cavalli: come la pista di pattinaggio. L'arco verde-cupola con la giostra appoggiata alla base; sotto, i fatti in tre colonne. */
+.pi{background:var(--verde-loggia);color:var(--panna)}
+.pi .finestra{left:var(--casella);top:230px;width:810px;height:470px;background:var(--verde-cupola);align-items:flex-end}
+.pi .giostra{width:450px;display:block;margin-bottom:-2px}
+.pi .testo{left:var(--mezza);top:740px;width:945px}
+.pi .frase{color:var(--ocra);margin-top:10px}
+.pi .fatti{left:var(--mezza);top:1040px;width:945px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;border-top:3px solid var(--panna);padding-top:22px}
+.pi .fatti .etichetta{color:var(--ocra)}
+.pi .fatti p:last-child{margin-top:10px;font:800 40px/1.05 var(--font-numeri)}
+.pi .nota{left:var(--mezza);bottom:56px;width:945px;font-size:28px}
+.pi .nota b{color:var(--ocra)}
+</style>
+</head>
+<body>
+<div class="foglio" id="png">
+<div class="cornice"><div class="post pi">
+  <img class="abs marchio" src="../design-system/marchio/marchio-panna-ocra.svg" alt="Motta Natalè">
+  <div class="abs arco finestra"><img class="giostra" src="../design-system/illustrazioni/giostra.svg" alt="Giostra dei cavalli"></div>
+  <div class="abs testo">
+    <h1 class="titolo-l">La giostra dei cavalli</h1>
+    <p class="frase">dal 5 dicembre al 6 gennaio, in centro</p>
+  </div>
+  <div class="abs fatti">
+    <div><p class="etichetta">Dove</p><p>[luogo]</p></div>
+    <div><p class="etichetta">Orari</p><p>[orari]</p></div>
+    <div><p class="etichetta">Biglietto</p><p>[prezzo]</p></div>
+  </div>
+  <p class="abs nota"><b>Per i più piccoli</b>, un giro tra le luci del centro.</p>
+</div></div>
+<p class="didascalia">Post giostra dei cavalli 1080×1350 · come la pista: l'arco verde-cupola con la giostra; sotto, il titolo, il periodo e i fatti in tre colonne (dove, orari, biglietto). Luogo, orari e prezzo sono segnaposto; il periodo è da confermare. PNG: <code>post/giostra-cavalli.png</code>, si riesporta con <code>#png</code>.</p>
+</div>
+</body>
+</html>

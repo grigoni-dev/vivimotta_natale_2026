@@ -6,6 +6,7 @@
 <title>CaroselloBotteghe</title>
 <link rel="stylesheet" href="../design-system/tokens.css">
 <link rel="stylesheet" href="campagna.css">
+<script src="botteghe-dati.js"></script>
 <style>
 /* Le pagine condividono le posizioni: marchio in alto a sinistra, titolo da (67.5, 198–210), fascia in basso di 2 caselle. Sulle foto niente marchio. */
 .cop{background:var(--verde-loggia);color:var(--panna)}
@@ -47,27 +48,43 @@ const copertina=`
   <p class="abs nota">Scorri per conoscerle →</p>
   <div class="abs griglia" aria-hidden="true">${tessere.map(n=>`<div class="casella"><img src="../design-system/tessere/${n}.svg" alt=""></div>`).join("")}</div>
 </div></div>`;
-const bottega=num=>`
+const bottega=(b,num)=>`
 <div class="cornice"><div class="post sch">
   <img class="abs marchio" src="../design-system/marchio/marchio-verde.svg" alt="Motta Natalè">
-  <h2 class="abs titolo-l">Nome del negozio</h2>
+  <h2 class="abs titolo-l">${b.nome}</h2>
   <div class="abs arco finestra"><p class="segnaposto">Foto della vetrina<br>verticale, luce naturale</p></div>
   <div class="abs casella num"><span class="n">${num}</span></div>
-  <p class="abs nota indirizzo">Via Esempio 1<br>@profiloinstagram</p>
+  <p class="abs nota indirizzo">${b.indirizzo}${b.ig?"<br>@"+b.ig:""}</p>
   <div class="abs fascia">
-    <p class="corpo" style="margin-top:0">Una riga sul negozio, scritta da chi ci lavora: cosa si trova, da quanto c'è, chi lo porta avanti.</p>
+    <p class="corpo" style="margin-top:0">${b.testo}</p>
   </div>
-</div></div>
+</div></div>`+(b.articolo?`
 <div class="cornice"><div class="post art">
   <div class="abs foto"><p class="segnaposto">Foto dell'articolo in evidenza<br>quadrata, a tutta pagina</p></div>
   <div class="abs fascia">
-    <h3 class="titolo-m" style="margin-top:0">Nome dell'articolo</h3>
-    <p class="info" style="color:var(--ocra);margin-top:16px">L'idea regalo di Nome del negozio</p>
+    <h3 class="titolo-m" style="margin-top:0">${b.articolo.nome}</h3>
+    <p class="info" style="color:var(--ocra);margin-top:16px">${b.articolo.info}</p>
   </div>
   <div class="abs casella num"><span class="n">${num}</span></div>
-</div></div>`;
-document.getElementById("pagine").innerHTML=copertina+bottega("01")+bottega("02")+
- `<p class="didascalia">Carosello "Le botteghe di Motta": copertina, poi per ogni bottega la scheda e la foto dell'articolo in evidenza, e si ricomincia. Fino a 9 botteghe per carosello (Instagram ammette 20 pagine). Testi e foto sono segnaposto: li fornisce il negozio.</p>`;
+</div></div>`:"");
+// Dati in figma/sorgente/botteghe.json (gli stessi del plugin Figma): 10 botteghe per carosello, numerate nell'ordine di uscita.
+const {caroselli,botteghe}=BOTTEGHE, per=Math.ceil(botteghe.length/caroselli.length);
+document.getElementById("pagine").innerHTML=caroselli.map((k,ci)=>
+  `<p class="didascalia">${k.titolo} · ${k.data}</p>`+copertina+
+  botteghe.slice(ci*per,(ci+1)*per).map((b,i)=>bottega(b,String(ci*per+i+1).padStart(2,"0"))).join("")).join("")+
+ `<p class="didascalia">Carosello "Le botteghe di Motta": copertina, poi per ogni bottega la scheda e, se c'è, la foto dell'articolo in evidenza. Le foto si mettono in Figma.</p>`;
+// Stessa regola del plugin: il nome del negozio sta in due righe, il nome dell'articolo in una, la riga dell'idea regalo in due; altrimenti il corpo scende di 4px.
+const righe=el=>Math.round(el.offsetHeight/parseFloat(getComputedStyle(el).lineHeight));
+document.fonts.ready.then(()=>{
+  const fit=(el,n,min)=>{let s=parseFloat(getComputedStyle(el).fontSize);while(righe(el)>n&&s>min){s-=4;el.style.fontSize=s+"px"}return s};
+  const rep=[];
+  document.querySelectorAll(".sch .titolo-l").forEach(el=>{const s=fit(el,2,72);if(s<104)rep.push(`nome ${s}px: ${el.textContent}`)});
+  document.querySelectorAll(".art .titolo-m").forEach(el=>{const s=fit(el,1,60);if(s<76)rep.push(`articolo ${s}px: ${el.textContent}`)});
+  document.querySelectorAll(".sch .indirizzo").forEach(el=>{el.style.width="auto";el.style.whiteSpace="nowrap";let s=24;while(el.offsetWidth>345&&s>16){s-=1;el.style.fontSize=s+"px"}if(s<24)rep.push(`indirizzo ${s}px: ${el.textContent}`)});
+  document.querySelectorAll(".sch .corpo").forEach(el=>{if(righe(el)>3)rep.push(`corpo ${righe(el)} righe: ${el.textContent.slice(0,40)}`)});
+  document.querySelectorAll(".art .info").forEach(el=>{const s=fit(el,2,30);if(s<40||righe(el)>2)rep.push(`info ${s}px ${righe(el)} righe: ${el.textContent}`)});
+  document.body.dataset.controllo=rep.join(" | ")||"ok";
+});
 </script>
 </body>
 </html>

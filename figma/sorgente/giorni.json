@@ -1,0 +1,68 @@
+{
+  "_nota": "Caroselli del giorno: una voce per giorno. Colori fissi del giorno come nel programma; il fondo non è mai il colore del giorno. Le tessere della fascia non hanno il fondo del post e non hanno due fondi uguali vicini (anche dall'ultima alla prima). Orari tra parentesi quadre: segnaposto. 'parole': l'ora è una parola (corsivo più piccolo). Dopo una modifica: python3 figma/sorgente/genera.py",
+  "evidenza": [[5, 12, "rosso", "panna"], [6, 12, "ocra", "verde-loggia"], [8, 12, "verde-cupola", "inchiostro"],
+               [12, 12, "verde-loggia", "panna"], [13, 12, "azzurro", "inchiostro"], [19, 12, "ocra", "verde-loggia"],
+               [20, 12, "verde-cupola", "inchiostro"], [23, 12, "ocra", "verde-loggia"], [24, 12, "rosso", "panna"],
+               [26, 12, "verde-loggia", "panna"], [5, 1, "azzurro", "inchiostro"], [6, 1, "ocra", "verde-loggia"]],
+  "tessereSuVerde": ["regalo", "campana", "abete", "cupola", "candela", "pallina", "portici", "stellina", "onda", "corona", "pois", "caramella"],
+  "giorni": [
+    {
+      "id": "6", "nome": "6 dicembre – San Nicolò", "numero": 6, "sigla": "dom", "colore": "ocra", "inchiostro": "verde-loggia", "fondo": "verde-loggia", "inizioTessere": 0,
+      "titolo": "Domenica 6 dicembre", "corpoTitolo": 88, "frase": "festa di San Nicolò", "info": "Duomo e Patronato Don Bosco · dalle 9.30",
+      "invito": "Scorri per vedere cosa c'è →", "luogo": "In Duomo",
+      "attivita": [
+        { "pre": "ore", "ora": "9.30", "titolo": "Santa Messa", "corpo": "In Duomo, per la festa di San Nicolò.", "luogo": "In Duomo" },
+        { "pre": "ore", "ora": "10.30", "titolo": "Arriva San Nicolò", "corpo": "Una dolce sorpresa per tutti i bambini.", "luogo": "Patronato Don Bosco" }
+      ]
+    },
+    {
+      "id": "8", "nome": "8 dicembre – È Natale in città", "numero": 8, "sigla": "mar", "colore": "verde-cupola", "inchiostro": "inchiostro", "fondo": "verde-loggia", "inizioTessere": 3,
+      "titolo": "Martedì 8 dicembre", "corpoTitolo": 88, "frase": "è Natale in città", "info": "Piazza Luzzatti · dalle 8.00",
+      "invito": "Scorri per vedere cosa c'è →", "luogo": "Piazza Luzzatti",
+      "attivita": [
+        { "pre": "dalle", "ora": "8.00", "titolo": "Il mercatino in piazza", "frase": "fino alle 18.30", "corpo": "Artigianato, hobbistica e antiquariato." },
+        { "pre": "per", "ora": "i bambini", "parole": true, "titolo": "Laboratori di Natale", "corpo": "A cura dei genitori delle scuole dell'infanzia di Motta di Livenza e Lorenzaga." },
+        { "pre": "allo", "ora": "stand", "parole": true, "titolo": "Poké di polenta calda, funghi e soppressa", "frase": "la novità della Pro Loco", "corpo": "I sapori della tradizione in chiave moderna, a sostegno delle attività associative." },
+        { "pre": "in", "ora": "mostra", "parole": true, "titolo": "60 anni dall'alluvione", "frase": "mostra fotografica", "corpo": "Nel sottoportico della Loggia Comunale.", "luogo": "Loggia Comunale" },
+        { "pre": "ore", "ora": "[ora]", "titolo": "Si accende l'albero della Basilica", "luogo": "Basilica" }
+      ]
+    },
+    {
+      "id": "19", "nome": "19 dicembre – Arriva Babbo Natale", "numero": 19, "sigla": "sab", "colore": "ocra", "inchiostro": "verde-loggia", "fondo": "verde-loggia", "inizioTessere": 6,
+      "titolo": "Sabato 19 dicembre", "corpoTitolo": 96, "frase": "arriva Babbo Natale", "info": "Sotto la Loggia · ore [ora]",
+      "invito": "Scorri per vedere cosa c'è →", "luogo": "Sotto la Loggia",
+      "attivita": [
+        { "pre": "ore", "ora": "[ora]", "titolo": "Arriva Babbo Natale", "frase": "con la slitta", "elenco": ["Truccabimbi", "Baby dance con l'elfo", "Le letterine per Babbo Natale"] },
+        { "pre": "ore", "ora": "[ora]", "titolo": "Lo spettacolo di fuoco", "corpo": "Fachirismo, sfera contact, attrezzi infuocati e il gran finale con lo sputafuoco.", "luogo": "[luogo]", "simbolo": "fuoco" }
+      ]
+    },
+    {
+      "id": "20", "nome": "20 dicembre – Mercatini di Natale", "numero": 20, "sigla": "dom", "colore": "verde-cupola", "inchiostro": "inchiostro", "fondo": "verde-loggia", "inizioTessere": 9,
+      "titolo": "Domenica 20 dicembre", "corpoTitolo": 82, "frase": "mercatino e mercato di Natale", "info": "In centro · tutto il giorno",
+      "invito": "Scorri per vedere cosa c'è →", "luogo": "In centro",
+      "attivita": [
+        { "pre": "tutto", "ora": "il giorno", "parole": true, "titolo": "I mercatini", "elenco": ["Artigianato e antiquariato", "Il mercatino dei bambini", "Dolciumi e idee regalo"] },
+        { "pre": "ore", "ora": "15.00", "titolo": "Concerto di Natale", "corpo": "Con l'associazione Evoluzione Musica." },
+        { "pre": "nel", "ora": "pomeriggio", "parole": true, "titolo": "Giochi in legno", "corpo": "Giochi e intrattenimento con La Ludobussola." }
+      ]
+    },
+    {
+      "id": "23", "nome": "23 dicembre – Letture danzanti", "numero": 23, "sigla": "mer", "colore": "ocra", "inchiostro": "verde-loggia", "fondo": "verde-loggia", "inizioTessere": 2,
+      "titolo": "Mercoledì 23 dicembre", "corpoTitolo": 78, "frase": "letture danzanti", "info": "Dalla Cartoleria di Chiara · ore 18.00",
+      "invito": "Scorri per vedere cosa c'è →", "luogo": "Partenza dalla Cartoleria di Chiara",
+      "attivita": [
+        { "pre": "dalle", "ora": "18.00", "titolo": "Letture danzanti", "frase": "sulle note de «Lo Schiaccianoci»", "corpo": "Una passeggiata tra racconti e danze con i Lettori Pirati e le allieve del Centro Danza e Movimento, negli angoli più belli di Motta." },
+        { "pre": "il", "ora": "percorso", "parole": true, "titolo": "Le tappe", "frase": "cinque coreografie nel centro di Motta", "elenco": ["Cartoleria di Chiara: si balla in vetrina", "Sottoportico del Torresin: i fiocchi di neve", "Municipio: le piccole ballerine con i pacchi dono", "Piazza Duomo: i barattoli di lucette sul sagrato", "Palazzo La Loggia: i bastoncini bianchi e rossi"] }
+      ]
+    },
+    {
+      "id": "24", "nome": "24 dicembre – Tanti auguri in piazza", "numero": 24, "sigla": "gio", "colore": "rosso", "inchiostro": "panna", "fondo": "verde-loggia", "inizioTessere": 5,
+      "titolo": "Giovedì 24 dicembre", "corpoTitolo": 86, "frase": "tanti auguri in piazza", "info": "In piazza · ore [ora]",
+      "invito": "Scorri per vedere cosa c'è →", "luogo": "In piazza",
+      "attivita": [
+        { "pre": "in", "ora": "piazza", "parole": true, "titolo": "Lo stand della Pro Loco", "corpo": "Da mangiare e da bere per farsi gli auguri insieme." },
+        { "pre": "ore", "ora": "[ora]", "titolo": "Scende Babbo Natale", "corpo": "La discesa di Babbo Natale in piazza.", "simbolo": "slitta" }
+      ]
+    }
+  ]
+}

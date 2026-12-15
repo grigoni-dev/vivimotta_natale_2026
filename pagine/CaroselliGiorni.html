@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaroselliGiorni</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<script src="carosello-giorno.js"></script>
+<script src="giorni-dati.js"></script>
+</head>
+<body>
+<nav id="giorni" style="text-align:center;font:600 15px/1 var(--font-sans);margin-bottom:24px"></nav>
+<div class="foglio" id="pagine"></div>
+<script>
+// I caroselli del giorno (6, 8, 19, 20, 23, 24 dicembre), dati in figma/sorgente/giorni.json (gli stessi del plugin).
+// Si sceglie il giorno con ?g=6 nell'indirizzo; le pagine si esportano con #png1, #png2, …
+const id = new URLSearchParams(location.search).get("g") || GIORNI.giorni[0].id;
+const d = GIORNI.giorni.find(x => x.id === id);
+const k = d.inizioTessere, t = GIORNI.tessereSuVerde;
+document.getElementById("giorni").innerHTML = GIORNI.giorni.map(x => x.id === id ? `<b>${x.nome}</b>` : `<a href="?g=${x.id}">${x.nome}</a>`).join(" · ");
+if (location.hash.startsWith("#png")) document.getElementById("giorni").remove();
+caroselloGiorno({ ...d, colore: "--" + d.colore, inchiostro: "--" + d.inchiostro, fondo: "--" + d.fondo,
+  tessere: [...t.slice(k), ...t.slice(0, k)],
+  didascalia: `Carosello ${d.nome} · ${d.attivita.length + 1} pagine. PNG: <code>post/2026-12-${String(d.numero).padStart(2, "0")}-giorno-N.png</code>, si riesportano con #png1, #png2, …` });
+</script>
+</body>
+</html>

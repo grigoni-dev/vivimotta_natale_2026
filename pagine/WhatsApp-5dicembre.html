@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp 5 dicembre</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<style>
+/* Programma di sabato 5 dicembre in una sola immagine da mandare su WhatsApp (1080×1350).
+   Stile del carosello Push Day: fondo verde-loggia, filo di lampadine in alto, casella del giorno rossa. Sotto, una riga per orario. */
+.wa{background:var(--verde-loggia);color:var(--panna)}
+.wa .filo{left:0;top:0;width:1080px;height:420px}
+.wa .giorno{right:var(--mezza);top:54px;width:135px;height:135px;flex-direction:column;background:var(--rosso);color:var(--panna)}
+.wa .giorno .m{position:static;margin-bottom:6px}
+.wa .testa{left:var(--mezza);top:385px;width:945px}
+.wa .testa .titolo-l{font-size:92px;white-space:nowrap}
+.wa .testa .frase{color:var(--ocra);margin-top:6px}
+.wa .testa .info{font-size:30px;margin-top:16px}
+.wa .orari{left:var(--mezza);top:612px;width:945px;border-top:3px solid var(--panna)}
+.wa .orari li{list-style:none;display:grid;grid-template-columns:270px 1fr;align-items:baseline;padding:16px 0;border-bottom:2px solid rgba(244,236,220,.25)}
+.wa .orari b{font-family:var(--font-numeri);font-weight:900;font-size:68px;white-space:nowrap;line-height:.9;letter-spacing:-.02em}
+.wa .orari b.parole{font-style:italic;font-weight:800;font-size:42px;color:var(--ocra)}
+.wa .orari p{font:500 30px/1.3 var(--font-sans)}
+.wa .orari p strong{font-weight:800}
+.wa .piede{left:var(--mezza);right:var(--mezza);bottom:56px;display:flex;justify-content:space-between;align-items:baseline}
+.wa .piede .info{font-size:30px;color:var(--ocra)}
+.wa .piede .nota{font-size:28px}
+</style>
+</head>
+<body>
+<div class="foglio" id="png">
+<div class="cornice"><div class="post wa">
+  <svg class="abs filo" id="filo" viewBox="0 0 1080 420" aria-hidden="true"></svg>
+  <img class="abs marchio" src="../design-system/marchio/marchio-panna-ocra.svg" alt="Motta Natalè">
+  <div class="abs casella giorno"><span class="m">sab</span><span class="n">5</span></div>
+  <div class="abs testa">
+    <h1 class="titolo-l">Sabato 5 dicembre</h1>
+    <p class="frase">si accendono le luci di Motta</p>
+    <p class="info">Piazza Luzzatti · dalle 15.00</p>
+  </div>
+  <ol class="abs orari">
+    <li><b>15.00</b><p><strong>Laboratori e animazione</strong> con l'elfo.</p></li>
+    <li><b>16.45</b><p><strong>Bambini dell'asilo:</strong> ritrovo davanti alla Loggia.</p></li>
+    <li><b>17.00</b><p><strong>Si accendono</strong> l'albero e le luminarie, poi i bambini dell'asilo cantano due canti di Natale.</p></li>
+    <li><b class="parole">a seguire</b><p><strong>Musica dal vivo</strong> con la Unbrassed Band.</p></li>
+    <li><b class="parole">tutta la sera</b><p><strong>Pista di pattinaggio</strong> gratis.</p></li>
+  </ol>
+  <div class="abs piede"><span class="info">@associazione_vivimotta</span><span class="nota">#mottanatale</span></div>
+</div></div>
+<p class="didascalia">Programma di sabato 5 dicembre per WhatsApp, 1080×1350. PNG: <code>post/2026-12-05-whatsapp.png</code>, si riesporta con <code>#png</code>.</p>
+</div>
+<script>
+// Filo di lampadine come nel carosello Push Day (carosello-giorno.js), su una sola pagina.
+const PASSO = 540, Y0 = 196, FRECCIA = 92, COLORI = ["--rosso", "--ocra", "--rosa", "--azzurro", "--verde-cupola", "--panna"];
+const yFilo = x => { const t = (x % PASSO) / PASSO; return Y0 + FRECCIA * 4 * t * (1 - t); };
+let filo = `M0 ${Y0}`, l = "";
+for (let x = 0; x < 1080; x += PASSO) filo += ` Q${x + PASSO / 2} ${Y0 + 2 * FRECCIA} ${x + PASSO} ${Y0}`;
+for (let x = 37, k = 0; x < 1080; x += 74, k++) {
+  l += `<g transform="translate(${x} ${yFilo(x)})"><rect x="-8" y="0" width="16" height="16" rx="2" fill="var(--panna)"/>
+    <path d="M0 14 C16 14 22 31 22 44 C22 60 11 71 0 71 C-11 71 -22 60 -22 44 C-22 31 -16 14 0 14Z" fill="var(${COLORI[k % COLORI.length]})"/>
+    <ellipse cx="-7" cy="34" rx="4" ry="8" fill="var(--panna)" opacity=".55"/></g>`;
+}
+document.getElementById("filo").innerHTML = `<path d="${filo}" fill="none" stroke="var(--panna)" stroke-width="3" opacity=".7"/>${l}`;
+</script>
+</body>
+</html>

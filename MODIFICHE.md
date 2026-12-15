@@ -347,5 +347,228 @@ Nuovo carosello di sei pagine (`pagine/CaroselloPushDay.html`, regole in `design
   - le illustrazioni pattino, panettone, corridore verde e corridore rosso;
   - le quattro versioni del marchio su una riga.
 - **Correzione:** dopo l'aggiunta dei marchi su una riga il plugin si sarebbe fermato: il fondo dei nuovi marchi non era definito. Ora prendono lo stesso fondo delle versioni su due righe.
-- **Verifica:** il plugin è stato eseguito per intero su un Figma simulato, per controllare nomi, stili e intervalli di testo. Non è ancora stato provato nell'app Figma vera.
+- **Verifica:** il plugin è stato eseguito per intero su un Figma simulato, per controllare nomi, stili e intervalli di testo. Il 20 novembre il cliente l'ha provato nell'app Figma: funziona.
 - **Istruzioni:** in `figma/LEGGIMI.md` ci sono l'elenco aggiornato e come fare il carosello di un giorno nuovo.
+
+---
+
+# 25 novembre: le 40 botteghe e il calendario editoriale
+
+- **Calendario editoriale** in `CALENDARIO.md`: ogni uscita dal 28 novembre al 6 gennaio, con formato, template, stato e dati mancanti. Sponsor e offerto da sono in attesa.
+- **Botteghe:**
+  - i 40 negozi del foglio del cliente (`reference/botteghe/botteghe.xlsx`) sono in `figma/sorgente/botteghe.json`, con i testi accorciati per stare in tre righe della fascia;
+  - 4 caroselli da 10 negozi, il martedì dall'8 al 29 dicembre, numerati da 01 a 40 nell'ordine di uscita;
+  - prima i 19 negozi che hanno compilato il modulo; per gli altri 21 il testo viene da fonti online e va confermato;
+  - 5 negozi hanno anche la pagina dell'articolo in evidenza.
+- **Plugin Figma:** nuovo comando **Pagina Botteghe (40 negozi)**. Aggiunge al file la pagina "Motta Natalè · Botteghe", con una riga per carosello e i testi già scritti; mancano solo le foto. Usa i componenti già presenti nel file, quindi non serve rifare i template.
+- **Adattamento dei testi lunghi**, uguale nel plugin e nell'anteprima:
+  - il nome del negozio sta in due righe, altrimenti si rimpicciolisce (fino a 92px per i nomi più lunghi);
+  - il nome dell'articolo sta in una riga e l'idea regalo in due;
+  - il profilo Instagram non va a capo: se è lungo si rimpicciolisce.
+- **Anteprima:** `pagine/CaroselloBotteghe.html` mostra i 4 caroselli con i dati veri. I dati arrivano da `pagine/botteghe-dati.js`, generato da `figma/sorgente/genera.py`.
+- **Verifica:**
+  - i testi sono stati misurati in Chrome con i font veri;
+  - il plugin è stato eseguito su un Figma simulato con tutti e due i comandi: 23 template e 49 pagine di botteghe;
+  - non è ancora stato provato nell'app Figma. Il comando "Pagina Botteghe" è stato poi sostituito da "Aggiorna questo file" (vedi sotto).
+
+---
+
+# 25 novembre: auguri e una pagina Figma per ogni tipo
+
+- **Auguri di Natale e di buon anno**, post e storia, in `pagine/Auguri.html`:
+  - struttura dell'annuncio su fondo verde-loggia: arco in alto, sotto il titolo in Bodoni da 130px, la frase e #mottanatale, in fondo una fascia di tessere senza fondi verde-loggia;
+  - Natale: arco panna con l'albero, frase "Dalle vetrine e dalle piazze di Motta, auguri a tutte le famiglie.";
+  - buon anno: arco rosso con la stella e il 2027, frase "Grazie a chi ha vissuto il Natale nel centro di Motta.";
+  - PNG: `post/2026-12-24-auguri-natale-{post,story}.png` e `post/2026-12-31-auguri-anno-{post,story}.png`.
+- **Plugin Figma, una pagina per tipo di contenuto** invece della pagina unica "Template": Annuncio, Programma, Push Day, Il giorno, Storie, Pista, Botteghe, Sponsor, Offerto da, Caccia, Panettone, Auguri.
+  - Comando **Crea tutto (file nuovo)**.
+  - Comando **Aggiorna questo file**, per il file già in uso: sposta le cornici della pagina Template nelle pagine per tipo senza perdere le modifiche, aggiunge auguri e 40 negozi, cancella la pagina Template se resta vuota. Sostituisce il comando "Pagina Botteghe" di stamattina.
+- **Calendario:** aggiunti i giorni del programma che mancavano (8, 19 e 24 dicembre, 6 gennaio). Erano nel plugin, ma non nella pagina `PostProgramma.html`, che ne ha ancora 8 su 12.
+- **Verifica:** i due comandi sono stati provati su un Figma simulato, il secondo su un file creato con la versione precedente del plugin (23 cornici spostate, 53 nuove, pagina Template tolta). Non ancora provati nell'app Figma.
+
+---
+
+# 30 novembre: carosello della caccia a Zenzerino
+
+- **Niente contest:** la caccia invita solo a cercare Zenzerino nelle vetrine, fare una storia e taggare @associazione_vivimotta. Nessun premio e nessun vincitore. Dal calendario è tolto l'annuncio del vincitore del 28 dicembre.
+- **Carosello in 4 pagine** (`pagine/CaroselloZenzerino.html`):
+  1. copertina della caccia: griglia con Zenzerino nascosto, "Dov'è Zenzerino?", "Trovalo qui sopra, poi cercalo nelle vetrine delle botteghe di Motta.";
+  2. foto della vetrofania a tutta pagina, fascia "Lo trovi così · Nelle vetrine del centro", Zenzerino nell'angolo;
+  3. seconda foto, "Quanti ne trovi? · Uno in ogni bottega";
+  4. "Come si fa": tre caselle numerate come nel programma (Cercalo in vetrina · Fai una storia · Taggaci, con @associazione_vivimotta), in fondo "Le vostre storie le ricondividiamo · #mottanatale".
+- **PNG** delle pagine senza foto: `post/2026-12-01-zenzerino-1.png` e `post/2026-12-01-zenzerino-4.png`. Le pagine 2 e 3 si completano in Figma con le foto.
+- **Plugin Figma:** nuovo comando **Nuovo: carosello Zenzerino**. Crea le 4 pagine in "Motta Natalè · Nuovi – <data>" e non tocca le cornici già nel file. È il modello per i prossimi contenuti nuovi.
+- **Verifica:** provato su un Figma simulato, dopo un file creato con la versione precedente e aggiornato: nessuna cornice esistente cambiata, e lanciato due volte aggiunge sotto. Non ancora provato nell'app Figma.
+- **Aggiornamento, stesso giorno: 6 pagine.**
+  - Le tre versioni di Zenzerino hanno una pagina foto ciascuna: "Lo trovi così · Nelle vetrine del centro", "O così · In tre versioni diverse", "E anche così · Quanti ne trovi?".
+  - Nuova pagina 5 per **Angela a colori**, l'artista che ha disegnato Zenzerino. Ha l'impaginazione della scheda bottega: nome, "l'artista che ha disegnato Zenzerino", foto nell'arco, Zenzerino al posto del numero, profilo e due righe nella fascia. Il fondo è azzurro perché la tessera di Zenzerino ha il fondo rosa. Profilo e testo sono segnaposto.
+  - "Come si fa" passa a pagina 6. PNG: `post/2026-12-01-zenzerino-1.png` e `post/2026-12-01-zenzerino-6.png` (tolto `-4.png`).
+  - Il comando del plugin crea le 6 pagine. Se era già stato lanciato, rilanciandolo il carosello nuovo va sotto quello vecchio, nella stessa pagina "Nuovi".
+
+---
+
+# 30 novembre: post giostra dei cavalli
+
+- **Nuovo post** `pagine/PostGiostra.html`, PNG `post/giostra-cavalli.png`. Stessa impaginazione della pista di pattinaggio:
+  - arco verde-cupola con la giostra appoggiata alla base;
+  - titolo "La giostra dei cavalli" e periodo "dal 5 dicembre al 6 gennaio, in centro", da confermare: è lo stesso della pista;
+  - dove, orari e biglietto in tre colonne, con segnaposto;
+  - in fondo "Per i più piccoli, un giro tra le luci del centro."
+- **Nuova illustrazione** `design-system/illustrazioni/giostra.svg`, nello stile del pattino: tetto a cono rosso a spicchi panna con la stella ocra in cima, balza ocra a festoni con le lampadine, tre cavalli panna con sella rossa e criniera ocra ad altezze diverse, pedana rossa. Nessun `<use>` nel file, perché Figma non lo importa bene. La foto della giostra mandata dal cliente è servita solo come riferimento.
+- **Plugin Figma:**
+  - la giostra entra tra le illustrazioni e "Crea tutto" ha una pagina "Giostra dei cavalli";
+  - nuovo comando **Nuovo: post giostra dei cavalli**, nella pagina "Nuovi". Nei file creati prima aggiunge il componente della giostra in fondo alla pagina Componenti.
+- **Calendario:** post domenica 6 dicembre.
+- **Verifica:** provato su un Figma simulato, su un file della versione precedente: nessuna cornice esistente cambiata. Non ancora provato nell'app Figma.
+
+---
+
+# 30 novembre: carosello di sabato 12 dicembre
+
+- **Dati veri** nel carosello del giorno (`pagine/CaroselloGiorno.html`, e nel modello "Il giorno" del plugin), al posto dei segnaposto:
+  1. copertina: "Sabato 12 dicembre · cosa succede in centro · Sotto la Loggia · dalle 15.00";
+  2. **dalle 15.00, il pomeriggio dei bambini:** laboratorio creativo di addobbi natalizi con l'elfo, foto ricordo e letterine per Babbo Natale, baby dance natalizia con l'elfo;
+  3. **ore 17.00, concerto di Natale:** "Suonano gli allievi della Scuola di Musica dell'Orchestra di Fiati della Livenza. Dirige Stefano Ervas."
+- **Logo dell'orchestra:** originale in `assets/giorno-12/orchestra-fiati-livenza-originale.png`, versione ridotta a 800px in `orchestra-fiati-livenza.png`. Sta in una casella bianca di 2×3 caselle (270×405) a filo del bordo destro, al 70%, come le caselle logo degli sponsor. Il logo è verticale, per questo la casella è più alta che larga. Con il logo il testo della pagina si stringe a 700px. È un'opzione nuova del carosello del giorno (`logo`), riusabile per gli altri giorni.
+- **Esportazione dei caroselli del giorno:** con `#png1`, `#png2`, … nell'indirizzo resta solo quella pagina, a misura reale. PNG: `post/2026-12-12-giorno-{1,2,3}.png`.
+- **Plugin Figma:** nuovo comando **Nuovo: carosello sabato 12 dicembre**, nella pagina "Nuovi". Il logo è incorporato nel plugin.
+- **Da confermare:** il luogo delle attività delle 15.00. Ho messo "Sotto la Loggia" come per il concerto.
+- **Verifica:** provato su un Figma simulato: nessuna cornice esistente cambiata. Non ancora provato nell'app Figma.
+
+---
+
+# 30 novembre: caroselli di tutti gli altri giorni
+
+- **Sei caroselli del giorno**, con la struttura del 12 (copertina con il numero nell'arco, poi una pagina per attività):
+  - **6 dicembre, festa di San Nicolò** (3 pagine): ore 9.30 Santa Messa in Duomo; ore 10.30 arriva San Nicolò al Patronato Don Bosco;
+  - **8 dicembre, è Natale in città** (6 pagine): dalle 8.00 il mercatino fino alle 18.30; laboratori per i bambini; il poké di polenta calda, funghi e soppressa della Pro Loco; la mostra "60 anni dall'alluvione" nel sottoportico della Loggia Comunale; l'accensione dell'albero della Basilica (ora segnaposto);
+  - **19 dicembre, arriva Babbo Natale** (3 pagine): Babbo Natale con la slitta, truccabimbi, baby dance, letterine; lo spettacolo di fuoco. Orari e luogo dello spettacolo sono segnaposto;
+  - **20 dicembre, mercatini di Natale** (4 pagine): i mercatini tutto il giorno; ore 15.00 concerto di Evoluzione Musica; giochi in legno con La Ludobussola nel pomeriggio;
+  - **23 dicembre, letture danzanti** (2 pagine): dalle 18.00 con partenza dalla Cartoleria di Chiara, con i Lettori Pirati e il Centro Danza e Movimento, sulle note de «Lo Schiaccianoci»;
+  - **24 dicembre, tanti auguri in piazza** (3 pagine): lo stand della Pro Loco; la discesa di Babbo Natale (ora segnaposto).
+- **Colori fissi del giorno** come nel programma: 6, 19 e 23 ocra; 8 e 20 verde-cupola; 24 rosso. Il fondo è sempre verde-loggia. La fascia di tessere non usa tessere a fondo verde-loggia e parte da un punto diverso ogni giorno.
+- **Attività senza orario:** al posto dell'ora c'è una parola in corsivo, come "per tutta la sera" del Push Day ("per i bambini", "allo stand", "in mostra", "tutto il giorno", "nel pomeriggio", "in piazza").
+- **Titolo della copertina su una riga:** corpo ridotto per i giorni con il nome lungo, da 78 a 88px. Nel plugin il titolo si rimpicciolisce da solo finché sta su una riga.
+- **Dati unici** in `figma/sorgente/giorni.json`, letti dall'anteprima `pagine/CaroselliGiorni.html` (si sceglie il giorno con `?g=6`) e dal plugin.
+- **PNG:** `post/2026-12-{06,08,19,20,23,24}-giorno-N.png`, 21 in tutto.
+- **Plugin Figma:** nuovo comando **Nuovo: caroselli dei giorni**, con una pagina per giorno. Non tocca niente di esistente; se la pagina del giorno c'è già, il carosello va sotto.
+- **Verifica:** provato su un Figma simulato, anche lanciato due volte: nessuna cornice esistente cambiata. Non ancora provato nell'app Figma.
+
+---
+
+# 30 novembre: simbolo per lo spettacolo di fuoco
+
+- **Nuova tessera** `design-system/tessere/fuoco.svg` (le tessere ora sono 19): fiamma ocra con il cuore panna su fondo rosso, nello stile della candela.
+- **Carosello del 19 dicembre, pagina 3** ("Lo spettacolo di fuoco"): la tessera sta grande (270px) a destra, nello stesso posto del logo nel concerto del 12, e il testo si stringe allo stesso modo. È un'opzione nuova del carosello del giorno (`simbolo`), riusabile per altre attività. PNG `post/2026-12-19-giorno-3.png` riesportato.
+- **Plugin Figma:** la tessera è tra i componenti. Nuovo comando **Nuovo: carosello sabato 19 dicembre (con il fuoco)**, nella pagina "Nuovi", per chi ha già creato i giorni. Se nel file manca la tessera, la aggiunge in fondo alla pagina Componenti.
+- **Verifica:** provato su un Figma simulato: nessuna cornice esistente cambiata. Non ancora provato nell'app Figma.
+
+---
+
+# 30 novembre: Babbo Natale che scende, per il 24 dicembre
+
+- **Nuova tessera** `design-system/tessere/slitta.svg` (le tessere ora sono 20; si chiama `slitta` e non `babbo`, così nei file Figma dove la prima versione era già stata creata come `Tessera/babbo` il plugin aggiunge il componente nuovo invece di riusare quello vecchio): Babbo Natale sulla slitta, visto di fronte, su fondo azzurro. Ha cappello e vestito rossi, barba panna e naso rosso, i guanti verde-loggia sul bordo ocra della slitta e il sacco dei regali ocra dietro. Slitta rossa con la stella ocra, pattini verde-loggia arricciati, due stelline nel cielo. Sostituisce la prima versione, con Babbo Natale appeso alla corda, scartata dal cliente.
+- **Carosello del 24 dicembre, pagina 3** ("Scende Babbo Natale"): la tessera sta grande a destra, come il fuoco del 19. PNG `post/2026-12-24-giorno-3.png` riesportato.
+- **Plugin Figma:** la tessera è tra i componenti. Nuovo comando **Nuovo: carosello giovedì 24 dicembre (con Babbo Natale)**, nella pagina "Nuovi". Se nel file manca la tessera, la aggiunge in fondo alla pagina Componenti.
+- **Verifica:** provato su un Figma simulato: nessuna cornice esistente cambiata. Non ancora provato nell'app Figma.
+
+---
+
+# 30 novembre: il percorso delle letture danzanti (23 dicembre)
+
+- **Nuova pagina 3** nel carosello del 23: "il percorso · Le tappe · cinque coreografie nel centro di Motta", con le tappe in elenco:
+  - Cartoleria di Chiara: si balla in vetrina;
+  - Sottoportico del Torresin: i fiocchi di neve;
+  - Municipio: le piccole ballerine con i pacchi dono;
+  - Piazza Duomo: i barattoli di lucette sul sagrato;
+  - Palazzo La Loggia: i bastoncini bianchi e rossi.
+- **Lasciate fuori:** la tappa di piazza San Marco con il Grinch, perché in forse, e la nota sulla corsia rossa al Municipio, che è organizzativa. Il percorso è ancora ipotetico.
+- PNG `post/2026-12-23-giorno-{1,2,3}.png` riesportati.
+- **Plugin Figma:** nuovo comando **Nuovo: carosello mercoledì 23 dicembre (con il percorso)**, nella pagina "Nuovi". Provato su un Figma simulato: nessuna cornice esistente cambiata.
+
+---
+
+# 30 novembre: copertine delle storie in evidenza
+
+- **Una copertina per ogni giorno del programma** (12), in `pagine/Evidenza.html`: in alto le anteprime ritagliate a cerchio come su Instagram, sotto i file quadrati.
+  - Arco nel colore fisso del giorno, numero in Bodoni che riempie l'arco e ne sfonda la base, come nella copertina dei caroselli. Sopra il numero il mese, "dic" o "gen", così il 5 e il 6 gennaio non si confondono con il 5 e il 6 dicembre.
+  - Fondo verde-loggia; rosso per il 12 e il 26, che sono giorni verde-loggia.
+  - Tutto sta dentro il cerchio del ritaglio: gli angoli in basso dell'arco sono a 523px dal centro, su 540.
+- **PNG 1080×1080** in `post/evidenza/`, con nome per data (`2026-12-05.png` … `2027-01-06.png`). Si riesportano con `#e5-12`, `#e6-1`, ….
+- **Versione Figma:** nuovo comando **Nuovo: copertine delle storie in evidenza**. Crea le 12 copertine nella pagina "Motta Natalè · Storie in evidenza", in due righe da sei; non tocca niente di esistente. L'elenco dei giorni con i colori è ora in `figma/sorgente/giorni.json` ("evidenza"), letto sia dal plugin sia da `pagine/Evidenza.html`. Dopo il cambio la pagina dà gli stessi 12 PNG di prima. Plugin provato su un Figma simulato.
+
+---
+
+# 30 novembre: locandina A3+ con il programma di dicembre
+
+- **Solo dicembre** (decisione del cliente, gennaio ancora incerto): intestazione "Dicembre 2026 · centro storico di Motta di Livenza", "Il programma di dicembre", 10 giorni in due colonne da cinque.
+- **Contenuti aggiornati** con tutte le informazioni nuove, una riga di dettaglio per giorno con gli orari in grassetto:
+  - 5 Push Day;
+  - 6 San Nicolò;
+  - 8 È Natale in città;
+  - 12 Concerto di Natale;
+  - 13 La Motha Gravel Bike-Day;
+  - 19 Arriva Babbo Natale e spettacolo di fuoco;
+  - 20 Mercatini di Natale in Piazza Luzzatti;
+  - 23 Letture danzanti, senza prenotazione e senza l'elenco delle tappe;
+  - 24 Tanti auguri in Piazza Luzzatti;
+  - 26 Smaltiamo il panettone.
+- **Segnaposto ancora aperti:** ora dell'albero della Basilica (8), ore di Babbo Natale e dello spettacolo di fuoco (19), ora della discesa di Babbo Natale (24).
+- **QR della gravel** accanto al 13, con "Iscriviti" (`assets/gravel/qr-iscrizione.png`, modulo Google già in uso).
+- **Per tutto il periodo:** pista di pattinaggio (con il pattino) e giostra dei cavalli (con la giostra) "In Piazza Luzzatti", senza orari e prezzi; caccia a Zenzerino fino a Natale con il tag @associazione_vivimotta. Tolto "L'albero e le luci".
+- **Piede:** loghi di Vivi Motta e del Comune (da `assets/gravel/`), senza Ascom e Fondazione Giacomini. A destra "Info e aggiornamenti · @associazione_vivimotta · #mottanatale" e il QR del profilo Instagram (`assets/locandina/qr-instagram.svg`, vettoriale, su fondo bianco con il margine di lettura).
+- **Verifica:** il PDF è 335×489 mm (A3+ con 3 mm di abbondanza), una pagina. I due QR sono stati letti con un lettore di QR dall'immagine del PDF: portano a `https://www.instagram.com/associazione_vivimotta/` e al modulo di iscrizione della gravel.
+- PDF di stampa riesportato: `stampa/Locandina-A3plus.pdf`.
+
+---
+
+# 1° dicembre: correzioni alla locandina A3+
+
+- **Testi del programma** corretti come indicato dal cliente:
+  - 5: laboratori, animazione e canti del coro dell'asilo alle 15.00; accensione alle 17.00 e poi la Unbrassed Band;
+  - 8: l'albero della Basilica si accende alle 17.45;
+  - 12: prima il concerto delle 17.00, poi i laboratori dalle 15.00 per i più piccoli;
+  - 19: in piazza Babbo Natale con la slitta, truccabimbi, baby dance, lettura a indizi tra le vie del centro, poi lo spettacolo di fuoco;
+  - 24: "Stand enogastronomico della Pro Loco, per mangiare, bere e farsi gli auguri insieme."
+  
+  Non restano segnaposto.
+- **Promosso da:** aggiunti Confcommercio Oderzo - Motta di Livenza (`assets/locandina/confcommercio-oderzo-motta.png`) e la Fondazione Giacomini (`assets/locandina/fondazione-giacomini.png`), con "Fondazione Ada e Antonio Giacomini" in piccolo sotto il disegno.
+- PDF riesportato (`stampa/Locandina-A3plus.pdf`); i due QR si leggono dal PDF.
+- **Da allineare:** i caroselli del 19 ("Sotto la Loggia", senza la lettura a indizi) e del 24 (con la discesa di Babbo Natale) dicono ancora le cose di prima. Così l'8 ha "[ora]" al posto delle 17.45.
+
+---
+
+# 1° dicembre: programma di sabato 5 per WhatsApp
+
+- **Nuova immagine** `pagine/WhatsApp-5dicembre.html`, PNG `post/2026-12-05-whatsapp.png` (1080×1350, si riesporta con `#png`).
+- **Stile del Push Day:** fondo verde-loggia, filo di lampadine in alto, casella "sab 5" rossa.
+- **Testi:** "Sabato 5 dicembre · si accendono le luci di Motta · Piazza Luzzatti · dalle 15.00". Poi quattro righe:
+  - 15.00 laboratori e animazione con l'elfo e canti del coro dell'asilo;
+  - 17.00 si accendono l'albero e le luminarie;
+  - a seguire la Unbrassed Band;
+  - tutta la sera la pista di pattinaggio gratis per l'inaugurazione.
+- In fondo @associazione_vivimotta e #mottanatale.
+- **Da confermare:** la pista gratis per l'inaugurazione viene dai dati del 20 novembre (carosello Push Day), ma non è nelle correzioni alla locandina del 1° dicembre.
+- **Correzione, stesso giorno: la timeline dei bambini dell'asilo.** I canti non sono alle 15.00: i bambini si ritrovano alle 16.45 davanti alla Loggia e alle 17.00, dopo l'accensione, cantano due canti di Natale.
+  - Immagine WhatsApp: nuova riga "16.45 · Bambini dell'asilo: ritrovo davanti alla Loggia", e la riga delle 17.00 è diventata "Si accendono l'albero e le luminarie, poi i bambini dell'asilo cantano due canti di Natale". Testi accorciati perché tutto stia sopra il piede. PNG riesportato.
+  - Locandina A3+, riga del 5: "15.00 laboratori e animazione per i bambini · 17.00 accensione dell'albero e delle luminarie con i canti dei bambini dell'asilo, a seguire musica dal vivo con la Unbrassed Band". PDF riesportato.
+
+---
+
+# 15 dicembre: targhetta A4 degli sponsor per le installazioni
+
+- **Nuova targhetta** `pagine/Targhetta-Sponsor.html`, PDF `stampa/Targhetta-Sponsor-A4.pdf` (210×297 mm con 3 mm di abbondanza, quindi 216×303 mm). Stile del post sponsor: fondo verde-loggia, marchio panna-ocra, "Grazie ai nostri sponsor · che hanno acceso il Natale nel centro di Motta". Sotto, quattro caselle bianche con i loghi al 70% al massimo, poi @associazione_vivimotta e #mottanatale, e una fila di tessere in alto e in basso.
+- **Loghi** in `assets/sponsor/`: Doc Elementi per mobili, Fratelli Bergamo automobili, VRG Impianti, Ottica & Optometria TMC. Il file del logo TMC aveva molto bianco intorno: è ritagliato in `ottica-tmc-ritagliato.jpg`, l'originale resta.
+- **Da sostituire:** il logo Doc è di soli 155×93 pixel. Stampato largo circa 6 cm esce sgranato e serve un file più grande o vettoriale.
+- **Aggiornamento, stesso giorno:**
+  - **Frase** cambiata in "per aver reso possibile questa installazione".
+  - **Versione orizzontale** (`#orizzontale`, PDF `stampa/Targhetta-Sponsor-A4-orizzontale.pdf`, 297×210 mm con 3 mm di abbondanza): testi a sinistra, loghi 2×2 a destra, otto tessere sopra e sotto.
+  - **Post Instagram di ringraziamento** (`#post`, PNG `post/sponsor-grazie.png`, 1080×1350): marchio in alto, "Grazie ai nostri sponsor · per aver reso possibili le installazioni di Natale nel centro di Motta", loghi 2×2, tessere in fondo.
+- **Correzione, stesso giorno:** la frase giusta, in tutte e tre le versioni, è "che sostengono il Natale nel centro di Motta", la stessa formula dei post sponsor su Instagram. Avevo messo per errore "per aver reso possibile questa installazione". PDF e PNG riesportati.
+- **Gerarchia dei loghi, stesso giorno**, secondo il contributo degli sponsor (gli importi non si pubblicano), uguale in tutte e tre le versioni:
+  - VRG Impianti in una casella grande a tutta larghezza, in alto;
+  - Doc Elementi in una casella media a tutta larghezza;
+  - Fratelli Bergamo e Ottica TMC affiancati in due caselle piccole uguali.
+
+  Il logo Doc ha un'altezza fissa (80% della casella): il file è così piccolo che altrimenti restava più piccolo dei loghi del terzo livello. Ingrandito così, in stampa si vede ancora di più la bassa risoluzione: serve il file originale. PDF e PNG riesportati.
+- **Gerarchia rivista, stesso giorno:** due livelli invece di tre. VRG Impianti da solo in una casella grande a tutta larghezza; sotto, Doc, Fratelli Bergamo e Ottica TMC in tre caselle uguali affiancate. Tolta l'altezza fissa del logo Doc. Vale per tutte e tre le versioni; PDF e PNG riesportati.

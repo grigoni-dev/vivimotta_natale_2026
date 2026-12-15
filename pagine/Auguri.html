@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auguri</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<style>
+/* Auguri di Natale e di buon anno, nella struttura dell'annuncio: fondo verde-loggia, l'arco in alto, sotto il titolo in Bodoni grande, la frase e l'hashtag, in fondo una fascia di tessere senza fondi verde-loggia.
+   Natale: arco panna con l'albero. Buon anno: arco rosso con la stella e il 2027 che sfonda la base. */
+.au{background:var(--verde-loggia);color:var(--panna)}
+.au .finestra{align-items:flex-end}
+.au .albero{width:560px;display:block;margin-bottom:-2px}
+.au .anno{flex-direction:column;align-items:center;justify-content:flex-end}
+.au .anno .stella{width:190px;margin-bottom:28px}
+.au .anno .n{font-family:var(--font-numeri);font-weight:900;font-size:290px;line-height:.74;letter-spacing:-.03em;color:var(--panna);margin-bottom:-24px}
+.au .titolo{font-family:var(--font-numeri);font-weight:800;font-size:130px;line-height:.92;letter-spacing:-.02em}
+.au .frase{color:var(--panna);margin-top:30px}
+.au .tag{font:800 32px/1 var(--font-sans);color:var(--ocra);letter-spacing:.02em;margin-top:30px}
+.au .fascia{left:0;bottom:0}
+/* Post 1080×1350: arco 6×5 caselle (x 135–945, y 135–810), testi da y 850. */
+.au.p .finestra{left:var(--casella);top:var(--casella);width:810px;height:675px}
+.au.p .testi{left:var(--mezza);top:850px;width:945px}
+/* Storia 1080×1920: marchio al centro, arco 7×6 caselle da 120px (x 120–960, y 480–1200), testi da y 1250, tessere da 120px. */
+.au.s .marchio{left:405px;top:240px;width:270px}
+.au.s .finestra{left:120px;top:480px;width:840px;height:720px}
+.au.s .testi{left:120px;top:1250px;width:840px}
+.au.s .griglia{grid-template-columns:repeat(9,120px);grid-auto-rows:120px}
+.au.s .anno .n{font-size:300px}
+/* Esportazione: con #natale-post, #natale-story, #anno-post o #anno-story si vede solo quello. */
+body:has(.foglio:target) .foglio:not(:target){display:none}
+</style>
+</head>
+<body>
+<div id="pagine"></div>
+<script>
+const AUGURI={
+  natale:{titolo:"Buon Natale",frase:"Dalle vetrine e dalle piazze di Motta, auguri a tutte le famiglie.",
+    arco:`<div class="abs arco finestra" style="background:var(--panna)"><img class="albero" src="../design-system/illustrazioni/albero.svg" alt="Albero di Natale"></div>`,
+    tessere:["regalo","campana","abete","cupola","candela","pallina","portici","stellina","onda"]},
+  anno:{titolo:"Buon anno",frase:"Grazie a chi ha vissuto il Natale nel centro di Motta.",
+    arco:`<div class="abs arco finestra anno" style="background:var(--rosso)"><img class="stella" src="../design-system/marchio/stella.svg" alt=""><span class="n">2027</span></div>`,
+    tessere:["stellina","portici","corona","onda","pois","cupola","caramella","campana","regalo"]}
+};
+const post=(k,storia)=>{const a=AUGURI[k];return `
+<div class="foglio" id="${k}-${storia?"story":"post"}"><div class="cornice${storia?" storia":""}"><div class="post au ${storia?"s":"p"}">
+  <img class="abs marchio" src="../design-system/marchio/marchio-panna-ocra.svg" alt="Motta Natalè">
+  ${a.arco}
+  <div class="abs testi">
+    <h1 class="titolo">${a.titolo}</h1>
+    <p class="frase">${a.frase}</p>
+    <p class="tag">#mottanatale</p>
+  </div>
+  <div class="abs griglia fascia" aria-hidden="true">${a.tessere.slice(0,storia?9:8).map(n=>`<div class="casella"><img src="../design-system/tessere/${n}.svg" alt=""></div>`).join("")}</div>
+</div></div></div>`};
+document.getElementById("pagine").innerHTML=
+  `<div style="display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start">${["natale","anno"].map(k=>post(k,false)+post(k,true)).join("")}</div>`+
+  `<p class="didascalia">Auguri di Natale (24 dicembre) e di buon anno (31 dicembre), post e storia. PNG in <code>post/</code>: si riesportano aprendo la pagina con #natale-post, #natale-story, #anno-post o #anno-story.</p>`;
+</script>
+</body>
+</html>

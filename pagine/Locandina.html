@@ -34,30 +34,44 @@
 /* Il programma: due colonne in ordine di data, caselle da 35 mm accostate come nel carosello. */
 .lo .eventi{left:var(--sx);width:var(--lg);top:155mm;display:grid;grid-template-columns:1fr 1fr;column-gap:9mm;align-items:start}
 .lo .eventi ol{list-style:none}
-.lo .eventi li{display:grid;grid-template-columns:35mm 1fr;height:35mm}
-.lo .eventi .casella{width:35mm;height:35mm;flex-direction:column}
+.lo .eventi li{display:grid;grid-template-columns:35mm 1fr;height:42mm;align-items:center}
+.lo .eventi li.con-qr{grid-template-columns:35mm 1fr 27mm}
+.lo .eventi .qr-gravel{text-align:center;font:800 2.8mm/1.1 var(--font-sans);letter-spacing:.06em;text-transform:uppercase;color:var(--rosso)}
+.lo .eventi .qr-gravel img{width:24mm;height:24mm;display:block;margin:0 auto 1mm}
+.lo .eventi .casella{width:35mm;height:42mm;flex-direction:column}
 .lo .eventi .casella .m{position:static;font-size:3.8mm;margin-bottom:1.2mm}
 .lo .eventi .casella .n{font-size:20mm;line-height:.8;letter-spacing:-.03em}
 .lo .eventi .testo{padding-left:4.5mm;display:flex;flex-direction:column;justify-content:center}
 .lo .eventi h3{font-family:var(--font-numeri);font-weight:800;font-size:6.2mm;line-height:1.05;letter-spacing:-.005em}
-.lo .eventi .nota{font-size:4mm;line-height:1.25;margin-top:1.2mm;color:var(--inchiostro)}
+.lo .eventi .nota{font-size:4mm;line-height:1.28;margin-top:1.4mm;color:var(--inchiostro)}
+.lo .eventi .nota b{font-weight:800;color:var(--verde-loggia)}
 .lo .eventi .attesa{color:var(--rosso);font-weight:800}
 .lo .eventi li.mese{height:10mm;display:flex;align-items:center;font-family:var(--font-numeri);font-style:italic;font-weight:500;font-size:7mm;color:var(--inchiostro)}
 
-.lo .sempre{left:var(--sx);width:var(--lg);top:387mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:7mm;border-top:.8mm solid var(--verde-loggia);padding-top:4mm}
+.lo .sempre{left:var(--sx);width:var(--lg);top:370mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:7mm;border-top:.8mm solid var(--verde-loggia);padding-top:4mm}
 .lo .sempre .etichetta{grid-column:1/-1;font-size:3.6mm;margin-bottom:3mm;color:var(--rosso)}
 .lo .sempre div{display:grid;grid-template-columns:18mm 1fr;column-gap:3.5mm;align-items:center}
-.lo .sempre img{width:18mm;height:18mm;display:block}
+.lo .sempre img,.lo .sempre .ill{width:18mm;height:18mm;display:block}
+.lo .sempre .ill{display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.lo .sempre .ill img{width:15mm;height:auto}
 .lo .sempre b{display:block;font-family:var(--font-numeri);font-weight:800;font-size:5.4mm;line-height:1.05}
 .lo .sempre span{display:block;font:500 3.8mm/1.25 var(--font-sans);color:var(--inchiostro);margin-top:1mm}
 
-.lo .piede{left:var(--sx);width:var(--lg);top:421mm;display:flex;justify-content:space-between;align-items:flex-end}
+.lo .piede{left:var(--sx);width:var(--lg);top:402mm;display:flex;justify-content:space-between;align-items:flex-end}
 .lo .promotori .etichetta{font-size:3.4mm;margin-bottom:2.2mm}
 .lo .loghi{display:flex;gap:3mm;align-items:center}
-.lo .loghi img{height:16mm;display:block;background:#fff;padding:1.5mm 3mm}
+.lo .loghi img{height:22mm;display:block}
+/* Logo con il nome scritto sotto, in piccolo (Fondazione Giacomini) */
+.lo .loghi .con-nome{display:flex;flex-direction:column;align-items:center;gap:1mm}
+.lo .loghi .con-nome img{height:18mm}
+.lo .loghi figcaption{font:600 2.4mm/1.15 var(--font-sans);color:var(--inchiostro);text-align:center;width:24mm}
 .lo .loghi span{height:16mm;padding:0 3mm;display:flex;align-items:center;border:.4mm dashed var(--verde-loggia);font:600 3.4mm/1.1 var(--font-sans);color:var(--inchiostro);text-align:center}
-.lo .contatti{text-align:right}
-.lo .contatti .info{font-size:7mm}
+.lo .contatti{text-align:right;display:flex;gap:5mm;align-items:flex-end}
+.lo .contatti .etichetta{font-size:3.4mm;margin-bottom:2mm}
+/* QR su fondo bianco con il margine bianco che serve alla lettura */
+.lo .qr{background:#fff;padding:2.5mm;display:block}
+.lo .qr img{width:24mm;height:24mm;display:block}
+.lo .contatti .info{font-size:6mm}
 .lo .contatti .nota{font-size:5mm;color:var(--rosso);margin-top:1mm;font-weight:800;letter-spacing:.02em}
 </style>
 </head>
@@ -77,29 +91,31 @@
 
   <h1><img class="abs titolo" src="../design-system/marchio/marchio-riga-verde-rosso.svg" alt="Motta Natalè"></h1>
   <p class="abs frase">Musica, spettacoli, mercatini e intrattenimento per tutta la famiglia.</p>
-  <p class="abs quando info">Dal 5 dicembre al 6 gennaio · centro storico di Motta di Livenza</p>
+  <p class="abs quando info">Dicembre 2026 · centro storico di Motta di Livenza</p>
 
-  <div class="abs intesta"><h2>Il programma</h2><p class="frase">dicembre e gennaio</p></div>
+  <div class="abs intesta"><h2>Il programma</h2><p class="frase">di dicembre</p></div>
   <div class="abs eventi" id="eventi"></div>
 
   <div class="abs sempre">
     <p class="etichetta">Per tutto il periodo</p>
-    <div><img src="../design-system/tessere/stellina.svg" alt=""><p><b>Pista di pattinaggio</b><span>[luogo] · [orari]</span></p></div>
-    <div><img src="../design-system/tessere/zenzerino.svg" alt=""><p><b>Caccia a Zenzerino</b><span>Cercalo nelle vetrine dei negozi del centro</span></p></div>
-    <div><img src="../design-system/tessere/stella.svg" alt=""><p><b>L'albero e le luci</b><span>[luogo]</span></p></div>
+    <div><span class="ill" style="background:var(--azzurro)"><img src="../design-system/illustrazioni/pattino.svg" alt=""></span><p><b>Pista di pattinaggio</b><span>In Piazza Luzzatti</span></p></div>
+    <div><span class="ill" style="background:var(--verde-cupola)"><img src="../design-system/illustrazioni/giostra.svg" alt=""></span><p><b>Giostra dei cavalli</b><span>In Piazza Luzzatti</span></p></div>
+    <div><img src="../design-system/tessere/zenzerino.svg" alt=""><p><b>Caccia a Zenzerino</b><span>Cercalo nelle vetrine fino a Natale, fai una storia e tagga @associazione_vivimotta</span></p></div>
   </div>
 
   <div class="abs piede">
     <div class="promotori">
       <p class="etichetta">Promosso da</p>
       <div class="loghi">
-        <img src="../assets/logo-vivimotta.png" alt="Vivi Motta">
-        <span>[logo<br>Comune]</span><span>[logo<br>Ascom]</span><span>[logo Fondazione<br>Giacomini]</span>
+        <img src="../assets/gravel/vivimotta.png" alt="Vivi Motta">
+        <img src="../assets/gravel/comune.png" alt="Comune di Motta di Livenza">
+        <img src="../assets/locandina/confcommercio-oderzo-motta.png" alt="Confcommercio Oderzo - Motta di Livenza">
+        <figure class="con-nome"><img src="../assets/locandina/fondazione-giacomini.png" alt=""><figcaption>Fondazione Ada e Antonio Giacomini</figcaption></figure>
       </div>
     </div>
     <div class="contatti">
-      <p class="info">@vivimotta</p>
-      <p class="nota">#mottanatale</p>
+      <div><p class="etichetta">Info e aggiornamenti</p><p class="info">@associazione_vivimotta</p><p class="nota">#mottanatale</p></div>
+      <span class="qr"><img src="../assets/locandina/qr-instagram.svg" alt="QR del profilo Instagram"></span>
     </div>
   </div>
 
@@ -114,31 +130,27 @@
     <div class="casella"><img src="../design-system/tessere/stella.svg" alt=""></div>
   </div>
 </div>
-<p class="didascalia">Locandina A3+ (329×483 mm) con 3 mm di abbondanza per lato, ridotta al 50%. Tutti i 12 giorni del programma, le attività di tutto il periodo, i promotori e i contatti. PDF di stampa: <code>stampa/Locandina-A3plus.pdf</code>.</p>
+<p class="didascalia">Locandina A3+ (329×483 mm) con 3 mm di abbondanza per lato, ridotta al 50%. Il programma di dicembre (10 giorni), le attività di tutto il periodo, i promotori, il QR del profilo Instagram e, accanto alla gravel, il QR delle iscrizioni. PDF di stampa: <code>stampa/Locandina-A3plus.pdf</code>.</p>
 </div>
 <script>
 // Il programma: ogni giorno ha il suo colore fisso, uguale in tutta la campagna.
-// [mese, giorno, numero, fondo, inchiostro, titolo, dettagli, da confermare]
+// [giorno, numero, colore, titolo, dettagli, qr]: solo dicembre; gennaio è ancora da definire.
 const C={rosso:"panna",ocra:"verde-loggia","verde-loggia":"panna","verde-cupola":"inchiostro",azzurro:"inchiostro"};
 const giorni=[
- ["dic","sab",5,"rosso","Push Day: si accendono le luci","Dalle 15.00 in Piazza Luzzatti · Alle 17.00 si accendono l'albero e le luminarie; pattinaggio gratis tutta la sera"],
- ["dic","dom",6,"ocra","San Nicolò con la parrocchia","[ora] · [luogo]"],
- ["dic","mar",8,"verde-cupola","Mercatino dell'antiquariato e albero della Madonna","[ora] · Con il mercatino dei bambini, a cura della Pro Loco",true],
- ["dic","sab",12,"verde-loggia","Concerto dell'Orchestra dei Fiati della Livenza","[ora] · Sotto la Loggia, con Babbo Natale"],
- ["dic","dom",13,"azzurro","Christmas Gravel Ride","[ora] · Con Zero 5 Bike Team"],
- ["dic","sab",19,"ocra","Festa dell'asilo con Babbo Natale","[ora] · Animazione e concerto di Natale del gruppo TAM <span class=\"attesa\">(concerto da confermare)</span>"],
- ["dic","dom",20,"verde-cupola","Mercatino dell'hobbistica e mercato natalizio","[ora] · Della Pro Loco, con giochi in legno e il concerto di Evoluzione Musica"],
- ["dic","mer",23,"ocra","Letture danzanti","Ore 18.00 in piazza · Percorso tra parole e movimento nel centro. <span class=\"attesa\">Prenotazione obbligatoria</span>"],
- ["dic","gio",24,"rosso","Il pomeriggio della Pro Loco","[ora] · [luogo]"],
- ["dic","sab",26,"verde-loggia","Smaltiamo il panettone","Ore 9.30, parcheggio CIMIC · Corsa e camminata con Atletica Mottense"],
- ["gen","mar",5,"azzurro","Pan e Vin","[ora] · A cura del CAI Motta"],
- ["gen","mer",6,"ocra","Elfifania","[ora] · Con il rinfresco della Pro Loco"]
+ ["sab",5,"rosso","Push Day: si accendono le luci","Piazza Luzzatti · <b>15.00</b> laboratori e animazione per i bambini · <b>17.00</b> accensione dell'albero e delle luminarie con i canti dei bambini dell'asilo, a seguire musica dal vivo con la Unbrassed Band"],
+ ["dom",6,"ocra","Festa di San Nicolò","<b>9.30</b> Santa Messa in Duomo · <b>10.30</b> arriva San Nicolò al Patronato Don Bosco, con una dolce sorpresa per i bambini"],
+ ["mar",8,"verde-cupola","È Natale in città","<b>8.00–18.30</b> in Piazza Luzzatti: mercatino, laboratori per i bambini, stand della Pro Loco, mostra «60 anni dall'alluvione» · <b>17.45</b> si accende l'albero della Basilica"],
+ ["sab",12,"verde-loggia","Concerto di Natale","Sotto la Loggia · <b>17.00</b> gli allievi della Scuola di Musica dell'Orchestra di Fiati della Livenza · <b>dalle 15.00</b> laboratori e baby dance con l'elfo per i più piccoli"],
+ ["dom",13,"azzurro","La Motha Gravel <span style=\"white-space:nowrap\">Bike-Day</span>","<b>9.30–10.30</b> partenza dal Centro Polivalente di Villanova · 44 km con ristoro in Piazza Luzzatti · Pasta Party all'arrivo · con Zero5 Bike Team","gravel"],
+ ["sab",19,"ocra","Arriva Babbo Natale","In piazza arriva Babbo Natale con la slitta: truccabimbi, baby dance con l'elfo, lettura a indizi tra le vie del centro · a seguire lo spettacolo di fuoco!"],
+ ["dom",20,"verde-cupola","Mercatini di Natale","Piazza Luzzatti, tutto il giorno: artigianato, mercatino dei bambini, dolci e idee regalo · <b>15.00</b> concerto di Evoluzione Musica · giochi in legno con La Ludobussola"],
+ ["mer",23,"ocra","Letture danzanti","<b>18.00</b> dalla Cartoleria di Chiara · Una passeggiata tra racconti e danze con i Lettori Pirati e le allieve del Centro Danza e Movimento, che alterneranno letture e coreografie lungo un percorso che toccherà gli angoli più belli di Motta."],
+ ["gio",24,"rosso","Tanti auguri in piazza","Stand enogastronomico della Pro Loco, per mangiare, bere e farsi gli auguri insieme."],
+ ["sab",26,"verde-loggia","Smaltiamo il panettone","<b>9.30</b> parcheggio CIMIC · Dopo gli eccessi del pranzo di Natale, una mattinata di corsa e compagnia con Atletica Mottense. 5 km sul famoso «Giro del Paeseo», da ripetere quante volte vuoi."]
 ];
-const riga=([mese,g,n,b,t,d,attesa])=>`<li><div class="casella" style="background:var(--${b});color:var(--${C[b]})"><span class="m">${g}</span><span class="n">${n}</span></div>
- <div class="testo"><h3>${t}</h3><p class="nota">${d}${attesa?' <span class="attesa">(da confermare)</span>':''}</p></div></li>`;
-const sx=giorni.slice(0,6), dx=giorni.slice(6);
-let col2="";dx.forEach((x,i)=>{ if(x[0]==="gen" && (i===0||dx[i-1][0]!=="gen")) col2+='<li class="mese">gennaio</li>'; col2+=riga(x); });
-document.getElementById("eventi").innerHTML=`<ol>${sx.map(riga).join("")}</ol><ol>${col2}</ol>`;
+const riga=([g,n,b,t,d,qr])=>`<li${qr?' class="con-qr"':''}><div class="casella" style="background:var(--${b});color:var(--${C[b]})"><span class="m">${g}</span><span class="n">${n}</span></div>
+ <div class="testo"><h3>${t}</h3><p class="nota">${d}</p></div>${qr?'<div class="qr-gravel"><img src="../assets/gravel/qr-iscrizione.png" alt="QR per iscriversi">Iscriviti</div>':''}</li>`;
+document.getElementById("eventi").innerHTML=`<ol>${giorni.slice(0,5).map(riga).join("")}</ol><ol>${giorni.slice(5).map(riga).join("")}</ol>`;
 </script>
 </body>
 </html>

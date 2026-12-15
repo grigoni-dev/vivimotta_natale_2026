@@ -60,7 +60,7 @@ Due famiglie, entrambe su Google Fonts e quindi già disponibili in Figma.
 
 ## Le tessere: con parsimonia
 
-- 18 tessere SVG (`tessere/`) con fondo e figura fissi, già pronte come componenti nel file Figma (pagina "Componenti").
+- 20 tessere SVG (`tessere/`) con fondo e figura fissi, già pronte come componenti nel file Figma (pagina "Componenti").
 - Le tessere di Motta sono quattro: `portici`, `cupola` (il Santuario della Madonna dei Miracoli), `campanile` (il Duomo), `onda` (la Livenza).
 - **Al massimo una tessera per post**, come timbro nell'angolo in basso a destra (135px): di norma la `stellina`, simbolo della campagna. Fanno eccezione solo la caccia a Zenzerino (griglia piena), la copertina delle botteghe (due righe in fondo), il post sponsor (regalo, pallina e bastoncino alternati ai loghi) e le copertine della campagna: l'annuncio e la locandina, con una fascia di 8 tessere sopra e una sotto.
 - Nei post con la foto (schede botteghe, articolo in evidenza) non serve nessuna tessera.

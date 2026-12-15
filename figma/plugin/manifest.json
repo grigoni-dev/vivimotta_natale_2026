@@ -3,6 +3,53 @@
   "id": "motta-natale-template",
   "api": "1.0.0",
   "main": "code.js",
-  "editorType": ["figma"],
-  "documentAccess": "dynamic-page"
+  "editorType": [
+    "figma"
+  ],
+  "documentAccess": "dynamic-page",
+  "menu": [
+    {
+      "name": "Crea tutto (file nuovo)",
+      "command": "tutto"
+    },
+    {
+      "name": "Aggiorna questo file",
+      "command": "aggiorna"
+    },
+    {
+      "separator": true
+    },
+    {
+      "name": "Nuovo: carosello Zenzerino",
+      "command": "zenzerino"
+    },
+    {
+      "name": "Nuovo: post giostra dei cavalli",
+      "command": "giostra"
+    },
+    {
+      "name": "Nuovo: carosello sabato 12 dicembre",
+      "command": "giorno12"
+    },
+    {
+      "name": "Nuovo: caroselli dei giorni (6, 8, 19, 20, 23, 24) – una pagina per giorno",
+      "command": "giorni"
+    },
+    {
+      "name": "Nuovo: carosello sabato 19 dicembre (con il fuoco)",
+      "command": "giorno19"
+    },
+    {
+      "name": "Nuovo: carosello giovedì 24 dicembre (con Babbo Natale)",
+      "command": "giorno24"
+    },
+    {
+      "name": "Nuovo: carosello mercoledì 23 dicembre (con il percorso)",
+      "command": "giorno23"
+    },
+    {
+      "name": "Nuovo: copertine delle storie in evidenza",
+      "command": "evidenza"
+    }
+  ]
 }

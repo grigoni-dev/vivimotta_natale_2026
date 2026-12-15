@@ -11,20 +11,20 @@
 <body>
 <div class="foglio" id="pagine"></div>
 <script>
-// Carosello del giorno, esempio sul 12 dicembre (colore fisso verde-loggia, quindi fondo rosso).
-// Si pubblica qualche giorno prima. Orari tra parentesi quadre: segnaposto da sostituire con il programma.
+// Carosello del 12 dicembre (colore fisso verde-loggia, quindi fondo rosso). Si pubblica qualche giorno prima.
 caroselloGiorno({
   numero: 12, sigla: "sab", colore: "--verde-loggia", inchiostro: "--panna", fondo: "--rosso",
   // fascia continua: mai una tessera a fondo rosso (il fondo del post), mai due fondi uguali vicini
   tessere: ["stella", "portici", "abete", "onda", "regalo", "cupola", "fiocco", "candela", "campanile", "corona", "bastoncino", "stellina"],
   titolo: "Sabato 12 dicembre", corpoTitolo: 96, frase: "cosa succede in centro",
-  info: "Sotto la Loggia · dalle [ora]",
+  info: "Sotto la Loggia · dalle 15.00",
   invito: "Scorri per vedere cosa c'è →", luogo: "Sotto la Loggia",
   attivita: [
-    { pre: "ore", ora: "[ora]", titolo: "Concerto dell'Orchestra dei Fiati della Livenza", corpo: "[Una riga sul concerto: cosa suonano, quanto dura.]" },
-    { pre: "ore", ora: "[ora]", titolo: "Arriva Babbo Natale", corpo: "[Una riga su cosa succede: foto, letterine, caramelle.]" },
+    { pre: "dalle", ora: "15.00", titolo: "Il pomeriggio dei bambini", elenco: ["Laboratorio creativo di addobbi natalizi con l'elfo", "Foto ricordo e letterine per Babbo Natale", "Baby dance natalizia con l'elfo"] },
+    { pre: "ore", ora: "17.00", titolo: "Concerto di Natale", corpo: "Suonano gli allievi della Scuola di Musica dell'Orchestra di Fiati della Livenza. Dirige Stefano Ervas.",
+      logo: "../assets/giorno-12/orchestra-fiati-livenza.png", logoAlt: "Orchestra di Fiati della Livenza" },
   ],
-  didascalia: "Carosello del giorno 1080×1350 · si pubblica qualche giorno prima. Copertina con il numero nell'arco del colore fisso del giorno, poi una pagina per attività. In alto una fascia di tessere spostata di mezza casella: ogni pagina taglia una tessera che la pagina dopo completa. Il fondo non è mai il colore del giorno. Esempio sul 12 dicembre con segnaposto.",
+  didascalia: "Carosello del 12 dicembre 1080×1350 · copertina con il numero nell'arco verde-loggia su fondo rosso, poi una pagina per attività: dalle 15.00 il pomeriggio dei bambini, alle 17.00 il concerto di Natale con il logo dell'Orchestra di Fiati della Livenza. PNG: <code>post/2026-12-12-giorno-{1,2,3}.png</code>, si riesportano con #png1, #png2, #png3.",
 });
 </script>
 </body>

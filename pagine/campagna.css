@@ -71,6 +71,12 @@ body:has(.foglio:target){padding:0;background:none}
 .cg .elenco{margin-top:22px;list-style:none;display:grid;gap:12px}
 .cg .elenco li{display:grid;grid-template-columns:34px 1fr;align-items:baseline;font:500 34px/1.25 var(--font-sans)}
 .cg .elenco svg{width:22px;height:22px;transform:translateY(2px)}
+/* Logo di chi organizza l'attività: casella bianca 2×3 caselle a filo del bordo destro, logo al 70%; il testo si stringe. */
+.cg .blocco.con-logo{width:700px}
+.cg .logo{right:0;top:592px;width:270px;height:405px;background:#fff;display:flex;align-items:center;justify-content:center}
+.cg .logo img{max-width:70%;max-height:70%}
+/* Simbolo dell'attività: una tessera da 270px nello stesso posto del logo (il testo si stringe allo stesso modo). */
+.cg .simbolo{right:0;top:592px;width:270px;height:270px}
 .cg .piede{left:var(--mezza);right:var(--mezza);bottom:60px;display:flex;justify-content:space-between;align-items:baseline}
 .cg .piede .info{font-size:30px;color:var(--ocra)}
 .cg .piede .nota{font-size:28px;color:var(--panna)}

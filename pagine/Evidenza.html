@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evidenza</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<script src="giorni-dati.js"></script>
+<style>
+/* Copertine delle storie in evidenza: un giorno per copertina, 1080×1080. Instagram le ritaglia a cerchio:
+   tutto sta dentro il cerchio (gli angoli in basso dell'arco 720×760 sono a 523px dal centro, il cerchio ne ha 540).
+   Fondo verde-loggia (rosso se il giorno è verde-loggia), arco nel colore fisso del giorno, numero che riempie l'arco e ne sfonda la base, mese sopra. */
+.ev{width:1080px;height:1080px;position:relative;overflow:hidden}
+.ev .arco{position:absolute;left:180px;top:160px;width:720px;height:760px;flex-direction:column;align-items:center;justify-content:flex-end}
+.ev .mese{font:800 54px/1 var(--font-sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:30px}
+.ev .numero-xl{font-size:520px;margin-bottom:-18px}
+.ev .numero-xl.una{font-size:640px;margin-bottom:-22px}
+/* Anteprima: a 30%, ritagliate a cerchio come su Instagram. */
+.anteprima{width:324px;height:324px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 6px #fff,0 0 0 10px #d6d8d7}
+.anteprima .ev{transform:scale(.3);transform-origin:0 0}
+.quadrata{width:324px;height:324px;overflow:hidden;flex:none}
+.quadrata .ev{transform:scale(.3);transform-origin:0 0}
+/* Esportazione: con #e5-12, #e6-1, … nell'indirizzo resta solo quella copertina, a misura reale. */
+body.png{padding:0;margin:0;background:none}
+body.png .ev{transform:none}
+</style>
+</head>
+<body>
+<div class="foglio" id="cerchi"></div>
+<p class="didascalia">Copertine delle storie in evidenza, ritagliate a cerchio come su Instagram. Sotto, i file quadrati 1080×1080 da caricare. PNG in <code>post/evidenza/</code>, si riesportano con #e5-12, #e6-1, …</p>
+<div class="foglio" id="quadrati" style="margin-top:28px"></div>
+<script>
+// Giorni del programma con il loro colore fisso, in figma/sorgente/giorni.json ("evidenza"): [giorno, mese, colore, inchiostro]
+const ELENCO = GIORNI.evidenza;
+const copertina = ([g, m, c, i]) => `
+<div class="ev" style="background:var(--${c === "verde-loggia" ? "rosso" : "verde-loggia"})">
+  <div class="arco" style="background:var(--${c});color:var(--${i})">
+    <span class="mese">${m === 12 ? "dic" : "gen"}</span>
+    <span class="numero-xl${g < 10 ? " una" : ""}">${g}</span>
+  </div>
+</div>`;
+const k = location.hash.match(/^#e(\d+)-(\d+)$/);
+if (k) {
+  document.body.className = "png";
+  document.body.innerHTML = copertina(ELENCO.find(([g, m]) => g == k[1] && m == k[2]));
+} else {
+  document.getElementById("cerchi").innerHTML = ELENCO.map(d => `<div class="anteprima">${copertina(d)}</div>`).join("");
+  document.getElementById("quadrati").innerHTML = ELENCO.map(d => `<div class="quadrata">${copertina(d)}</div>`).join("");
+}
+</script>
+</body>
+</html>

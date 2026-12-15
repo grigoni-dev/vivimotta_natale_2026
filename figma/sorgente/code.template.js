@@ -298,6 +298,7 @@ async function caroselloGiorno(g) {
   alto(c, 0);
   marchioPost(c, "panna-ocra");
   const t1 = await testo(c, "Titolo", g.titolo, "titolo-l", "panna", MEZZA, 0, 945, { size: g.corpoTitolo || 112 });
+  staInRighe(t1, 1, 60);   // il titolo della copertina sta su una riga
   const t2 = await testo(c, "Frase", g.frase, "frase", "ocra", MEZZA, 0, 945);
   const t3 = await testo(c, "Giorno, luogo e ora", g.info, "info", "panna", MEZZA, 0, 945, { size: 30 });
   impila([t1, t2, t3], 952, [6, 26]);
@@ -315,10 +316,28 @@ async function caroselloGiorno(g) {
     const pre = await testo(f, "Ore", m.pre, "frase", "ocra", MEZZA, 0, null, { size: 60 });
     const ora = await testo(f, "Ora", m.ora, "numero-arco", "panna", MEZZA + pre.width + 22, 0, null, { size: m.parole ? 150 : 230, lh: 100 });
     if (m.parole) ora.fontName = await font("Bodoni Moda 11pt", "ExtraBold Italic");
+    // Logo di chi organizza: casella bianca 2×3 caselle a filo del bordo destro, logo al 70%; il testo si stringe a 700px.
+    const lw = m.logo || m.simbolo ? 700 : 945;
+    if (m.simbolo) {
+      // File creati prima di questa tessera: il componente si aggiunge in fondo alla pagina Componenti.
+      if (!C[`tessera-${m.simbolo}`]) {
+        const pc = figma.root.children.find(p => p.name === "Motta Natalè · Componenti") || figma.currentPage;
+        const n = figma.createNodeFromSvg(ASSETS.tessere[m.simbolo]); n.rescale(CASELLA / n.width);
+        const c = figma.createComponentFromNode(n); c.name = `Tessera/${m.simbolo}`;
+        c.y = Math.max(0, ...pc.children.map(k => k.y + k.height)) + 200; pc.appendChild(c); C[`tessera-${m.simbolo}`] = c;
+      }
+      tessera(f, m.simbolo, w - 270, 592, 270);
+    }
+    if (m.logo) {
+      const box = figma.createFrame(); box.name = "Logo (casella bianca)"; box.resize(270, 405); box.x = w - 270; box.y = 592; await colora(box, "bianco"); f.appendChild(box);
+      const img = figma.createRectangle(); img.name = m.logo; img.resize(189, 283.5); img.x = 40.5; img.y = 60.75;
+      img.fills = [{ type: "IMAGE", scaleMode: "FIT", imageHash: figma.createImage(figma.base64Decode(ASSETS.loghi[m.logo])).hash }];
+      box.appendChild(img);
+    }
     const blocco = [];
-    blocco.push(await testo(f, "Titolo dell'attività", m.titolo, "titolo-l", "panna", MEZZA, 0, 945));
-    if (m.frase) blocco.push(await testo(f, "Frase", m.frase, "frase", "ocra", MEZZA, 0, 945));
-    if (m.corpo) blocco.push(await testo(f, "Descrizione", m.corpo, "corpo", "panna", MEZZA, 0, 880, { size: 40 }));
+    blocco.push(await testo(f, "Titolo dell'attività", m.titolo, "titolo-l", "panna", MEZZA, 0, lw));
+    if (m.frase) blocco.push(await testo(f, "Frase", m.frase, "frase", "ocra", MEZZA, 0, lw));
+    if (m.corpo) blocco.push(await testo(f, "Descrizione", m.corpo, "corpo", "panna", MEZZA, 0, Math.min(880, lw), { size: 40 }));
     if (m.elenco) for (const e of m.elenco) {
       const r = await testo(f, "Voce dell'elenco", e, "corpo", "panna", MEZZA + 34, 0, 911, { size: 34, lh: 125 });
       r.setPluginData("voce", "1"); blocco.push(r);
@@ -355,11 +374,11 @@ const PUSH_DAY = {
 const GIORNO_12 = {
   nome: "Il giorno (12 dicembre)", numero: 12, sigla: "sab", colore: "verde-loggia", inchiostro: "panna", fondo: "rosso",
   tessere: ["stella", "portici", "abete", "onda", "regalo", "cupola", "fiocco", "candela", "campanile", "corona", "bastoncino", "stellina"],
-  titolo: "Sabato 12 dicembre", corpoTitolo: 96, frase: "cosa succede in centro", info: "Sotto la Loggia · dalle [ora]",
+  titolo: "Sabato 12 dicembre", corpoTitolo: 96, frase: "cosa succede in centro", info: "Sotto la Loggia · dalle 15.00",
   invito: "Scorri per vedere cosa c'è →", luogo: "Sotto la Loggia",
   attivita: [
-    { pre: "ore", ora: "[ora]", titolo: "Concerto dell'Orchestra dei Fiati della Livenza", corpo: "[Una riga sul concerto: cosa suonano, quanto dura.]" },
-    { pre: "ore", ora: "[ora]", titolo: "Arriva Babbo Natale", corpo: "[Una riga su cosa succede: foto, letterine, caramelle.]" },
+    { pre: "dalle", ora: "15.00", titolo: "Il pomeriggio dei bambini", elenco: ["Laboratorio creativo di addobbi natalizi con l'elfo", "Foto ricordo e letterine per Babbo Natale", "Baby dance natalizia con l'elfo"] },
+    { pre: "ore", ora: "17.00", titolo: "Concerto di Natale", corpo: "Suonano gli allievi della Scuola di Musica dell'Orchestra di Fiati della Livenza. Dirige Stefano Ervas.", logo: "orchestra-fiati-livenza" },
   ],
 };
 
@@ -380,6 +399,34 @@ async function pista() {
     await testo(f, et, val, "titolo-m", "panna", x, e.y + e.height + 10, 297, { size: 40, lh: 105 });
   }
   const n = await testo(f, "Serata speciale", "Sabato 5 dicembre si pattina gratis per tutta la sera.", "nota", "panna", MEZZA, 0, 945, { size: 28 });
+  n.setRangeFontName(0, 17, await font("Archivo", "ExtraBold")); await n.setRangeFillStyleIdAsync(0, 17, STILI_COLORE["ocra"].id);
+  n.y = h - 56 - n.height;
+  return f;
+}
+
+// ---------- Giostra dei cavalli (pagine/PostGiostra.html) ----------
+// Come la pista: arco verde-cupola con la giostra appoggiata alla base; sotto, titolo, periodo e i fatti in tre colonne.
+async function giostra() {
+  if (!C.giostra) {
+    // File creato prima della giostra: il componente si aggiunge in fondo alla pagina Componenti (non tocca il resto).
+    const pc = figma.root.children.find(p => p.name === "Motta Natalè · Componenti") || figma.currentPage;
+    const n = figma.createNodeFromSvg(ASSETS.illustrazioni.giostra); n.rescale(300 / n.width);
+    C.giostra = figma.createComponentFromNode(n); C.giostra.name = "Illustrazione/giostra";
+    C.giostra.y = Math.max(0, ...pc.children.map(k => k.y + k.height)) + 200; pc.appendChild(C.giostra);
+  }
+  const [w, h] = POST; const f = cornice("Giostra dei cavalli · 1080×1350", w, h); await colora(f, "verde-loggia");
+  marchioPost(f, "panna-ocra");
+  const a = await arco(f, "Arco della giostra", CASELLA, 230, 810, 470, "verde-cupola");
+  const g = istanza(a, C.giostra, 0, 0, 450, "Giostra"); g.x = (810 - g.width) / 2; g.y = 470 - g.height + 2;
+  const t1 = await testo(f, "Titolo", "La giostra dei cavalli", "titolo-l", "panna", MEZZA, 740, 945);
+  await testo(f, "Periodo", "dal 5 dicembre al 6 gennaio, in centro", "frase", "ocra", MEZZA, t1.y + t1.height + 10, 945);
+  await riquadro(f, "Linea", MEZZA, 1040, 945, 3, "panna");
+  for (const [k, [et, val]] of [["Dove", "[luogo]"], ["Orari", "[orari]"], ["Biglietto", "[prezzo]"]].entries()) {
+    const x = MEZZA + k * (945 + 28) / 3;
+    const e = await testo(f, `Etichetta ${et}`, et, "etichetta", "ocra", x, 1065, 297);
+    await testo(f, et, val, "titolo-m", "panna", x, e.y + e.height + 10, 297, { size: 40, lh: 105 });
+  }
+  const n = await testo(f, "Nota", "Per i più piccoli, un giro tra le luci del centro.", "nota", "panna", MEZZA, 0, 945, { size: 28 });
   n.setRangeFontName(0, 17, await font("Archivo", "ExtraBold")); await n.setRangeFillStyleIdAsync(0, 17, STILI_COLORE["ocra"].id);
   n.y = h - 56 - n.height;
   return f;
@@ -453,9 +500,11 @@ async function storia() {
   return f;
 }
 
-async function botteghe() {
-  const [w, h] = POST; const out = [];
-  const c = cornice("Botteghe – copertina · 1080×1350", w, h); await colora(c, "verde-loggia");
+// Copertina, scheda e articolo: gli stessi mattoni servono al template e alla pagina con le botteghe vere.
+// b = { nome, indirizzo, ig, testo, articolo: { nome, info } }, num = "01".
+async function copertinaBotteghe(nome) {
+  const [w, h] = POST;
+  const c = cornice(nome, w, h); await colora(c, "verde-loggia");
   marchioPost(c, "panna-ocra");
   await testo(c, "Titolo", "Le botteghe\ndi Motta", "titolo-l", "panna", MEZZA, 210, null, { size: 160, lh: 90, ls: -2 });
   await testo(c, "Frase", "Chi c'è dietro le vetrine del centro, una bottega alla volta.", "frase", "panna", MEZZA, 560, 800);
@@ -463,31 +512,75 @@ async function botteghe() {
   const righe = [["regalo", "righe", "portici", "stellina", "onda", "pallina", "abete", "cupola"],
                  ["caramella", "campanile", "candela", "corona", "stella", "portici", "pois", "fiocco"]];
   righe.forEach((r, ri) => r.forEach((n, ci) => tessera(c, n, ci * CASELLA, 1080 + ri * CASELLA)));
-  out.push(c);
-
-  const s = cornice("Botteghe – scheda 01 · 1080×1350", w, h); await colora(s, "azzurro");
+  return c;
+}
+// Riduce il corpo del testo finché sta in "righe" righe (nomi lunghi).
+function staInRighe(t, righe, minimo) {
+  while (t.height > t.fontSize * (t.lineHeight.value / 100) * righe + 2 && t.fontSize > minimo) t.fontSize -= 4;
+}
+async function numeroBottega(padre, num, x, y) {
+  const n = figma.createFrame(); n.name = "Numero della bottega"; n.resize(270, 270); n.x = x; n.y = y; await colora(n, "rosso"); padre.appendChild(n);
+  const t = await testo(n, "Numero", num, "numero-bottega", "panna", 0, 0, 270, { align: "CENTER" }); t.y = (270 - t.height) / 2;
+}
+async function schedaBottega(b, num, nome) {
+  const [w, h] = POST;
+  const s = cornice(nome, w, h); await colora(s, "azzurro");
   marchioPost(s, "verde");
-  await testo(s, "Nome del negozio", "Nome del negozio", "titolo-l", "verde-loggia", MEZZA, 198, 810);
+  const tn = await testo(s, "Nome del negozio", b.nome, "titolo-l", "verde-loggia", MEZZA, 198, 810);
+  staInRighe(tn, 2, 72);
   const foto = await arco(s, "Foto della vetrina (Fill → Image)", CASELLA, 432, 540, 648, "panna");
   await segnaposto(foto, "Foto della vetrina\nverticale, luce naturale", 420);
-  const n1 = figma.createFrame(); n1.name = "Numero della bottega"; n1.resize(270, 270); n1.x = 675; n1.y = 432; await colora(n1, "rosso"); s.appendChild(n1);
-  const nt = await testo(n1, "Numero", "01", "numero-bottega", "panna", 0, 0, 270, { align: "CENTER" }); nt.y = (270 - nt.height) / 2;
-  await testo(s, "Indirizzo e profilo", "Via Esempio 1\n@profiloinstagram", "nota", "inchiostro", 705, 737, 340);
+  await numeroBottega(s, num, 675, 432);
+  // Larghezza libera: i profili Instagram non vanno a capo, quindi se sono lunghi si rimpicciolisce il testo.
+  const ti = await testo(s, "Indirizzo e profilo", b.indirizzo + (b.ig ? "\n@" + b.ig : ""), "nota", "inchiostro", 705, 737, null);
+  while (ti.width > 345 && ti.fontSize > 16) ti.fontSize -= 1;
   await riquadro(s, "Fascia", 0, 1080, w, 270, "verde-loggia");
-  await testo(s, "Cosa si trova", "Una riga sul negozio, scritta da chi ci lavora: cosa si trova, da quanto c'è, chi lo porta avanti.", "corpo", "panna", MEZZA, 1124, 900);
-  out.push(s);
-
-  const a = cornice("Botteghe – articolo 01 · 1080×1350", w, h); await colora(a, "panna");
+  await testo(s, "Cosa si trova", b.testo, "corpo", "panna", MEZZA, 1124, 900);
+  return s;
+}
+async function articoloBottega(b, num, nome) {
+  const [w, h] = POST;
+  const a = cornice(nome, w, h); await colora(a, "panna");
   const fa = figma.createFrame(); fa.name = "Foto dell'articolo (Fill → Image)"; fa.resize(1080, 1080); await colora(fa, "panna"); a.appendChild(fa);
   await segnaposto(fa, "Foto dell'articolo in evidenza\nquadrata, a tutta pagina", 600);
   await riquadro(a, "Fascia", 0, 1080, w, 270, "verde-loggia");
-  const ta = await testo(a, "Nome dell'articolo", "Nome dell'articolo", "titolo-m", "panna", MEZZA, 0, 702);
-  const ia = await testo(a, "Idea regalo", "L'idea regalo di Nome del negozio", "info", "ocra", MEZZA, 0, 702);
+  const ta = await testo(a, "Nome dell'articolo", b.articolo.nome, "titolo-m", "panna", MEZZA, 0, 702);
+  staInRighe(ta, 1, 60);
+  const ia = await testo(a, "Idea regalo", b.articolo.info, "info", "ocra", MEZZA, 0, 702);
+  staInRighe(ia, 2, 30);
   impila([ta, ia], 1124, [16]);
-  const n2 = figma.createFrame(); n2.name = "Numero della bottega"; n2.resize(270, 270); n2.x = 810; n2.y = 1080; await colora(n2, "rosso"); a.appendChild(n2);
-  const nt2 = await testo(n2, "Numero", "01", "numero-bottega", "panna", 0, 0, 270, { align: "CENTER" }); nt2.y = (270 - nt2.height) / 2;
-  out.push(a);
-  return out;
+  await numeroBottega(a, num, 810, 1080);
+  return a;
+}
+async function botteghe() {
+  const esempio = { nome: "Nome del negozio", indirizzo: "Via Esempio 1", ig: "profiloinstagram",
+    testo: "Una riga sul negozio, scritta da chi ci lavora: cosa si trova, da quanto c'è, chi lo porta avanti.",
+    articolo: { nome: "Nome dell'articolo", info: "L'idea regalo di Nome del negozio" } };
+  return [await copertinaBotteghe("Botteghe – copertina · 1080×1350"),
+          await schedaBottega(esempio, "01", "Botteghe – scheda 01 · 1080×1350"),
+          await articoloBottega(esempio, "01", "Botteghe – articolo 01 · 1080×1350")];
+}
+
+// ---------- Pagina "Botteghe": i caroselli veri, una riga per carosello ----------
+// Dati in figma/sorgente/botteghe.json: 10 botteghe per carosello, numerate nell'ordine di uscita.
+async function paginaBotteghe(pagina, y0 = 0) {
+  const { caroselli, botteghe: elenco } = ASSETS.botteghe;
+  const per = Math.ceil(elenco.length / caroselli.length);
+  const tutte = [];
+  for (let ci = 0; ci < caroselli.length; ci++) {
+    const k = caroselli[ci], y = y0 + ci * (1350 + 400);
+    await testo(pagina, "Titolo carosello", `${k.titolo} · ${k.data}`, "titolo-m", "verde-loggia", 0, y - 160, null);
+    const cornici = [await copertinaBotteghe(`${k.titolo} – copertina`)];
+    for (let i = ci * per; i < Math.min((ci + 1) * per, elenco.length); i++) {
+      const b = elenco[i], num = String(i + 1).padStart(2, "0");
+      const segno = b.confermare ? " · testo da confermare" : "";
+      cornici.push(await schedaBottega(b, num, `${k.titolo} – ${num} ${b.nome}${segno}`));
+      if (b.articolo) cornici.push(await articoloBottega(b, num, `${k.titolo} – ${num} ${b.nome} · articolo`));
+    }
+    let x = 0;
+    for (const c of cornici) { pagina.appendChild(c); c.x = x; c.y = y; x += c.width + 120; tutte.push(c); }
+  }
+  return tutte;
 }
 
 async function casellaLogo(padre, x, y, nome, lato = 216) {
@@ -549,40 +642,264 @@ async function caccia() {
   return f;
 }
 
+// ---------- Carosello della caccia a Zenzerino (pagine/CaroselloZenzerino.html) ----------
+// Copertina della caccia, le tre versioni di Zenzerino in foto (come l'articolo delle botteghe, Zenzerino nell'angolo),
+// Angela a colori, l'artista (come la scheda bottega), "Come si fa" (come il programma).
+async function fotoZenzerino(nome, versione, titolo, info) {
+  const [w, h] = POST; const f = cornice(nome, w, h); await colora(f, "panna");
+  const fa = figma.createFrame(); fa.name = "Foto della vetrofania (Fill → Image)"; fa.resize(1080, 1080); await colora(fa, "panna"); f.appendChild(fa);
+  await segnaposto(fa, `Zenzerino, versione ${versione} di 3\nfoto quadrata, a tutta pagina`, 600);
+  await riquadro(f, "Fascia", 0, 1080, w, 270, "verde-loggia");
+  const t = await testo(f, "Titolo", titolo, "titolo-m", "panna", MEZZA, 0, 702);
+  const i = await testo(f, "Info", info, "info", "ocra", MEZZA, 0, 702);
+  impila([t, i], 1124, [16]);
+  tessera(f, "zenzerino", 810, 1080, 270);
+  return f;
+}
+async function comeSiFa(nome) {
+  const [w, h] = POST; const f = cornice(nome, w, h); await colora(f, "verde-loggia");
+  marchioPost(f, "panna-ocra");
+  await testo(f, "Titolo", "Come si fa", "titolo-l", "panna", MEZZA, 205, null);
+  await testo(f, "Sottotitolo", "a giocare con Zenzerino", "frase", "ocra", MEZZA, 315, null);
+  const passi = [["1", "rosso", "panna", "Cercalo in vetrina", "Si nasconde nelle botteghe del centro di Motta."],
+                 ["2", "ocra", "verde-loggia", "Fai una storia", "Una foto o un video con Zenzerino e la vetrina."],
+                 ["3", "azzurro", "verde-loggia", "Taggaci", "Scrivi @associazione_vivimotta nella storia."]];
+  for (let k = 0; k < passi.length; k++) {
+    const [n, fondo, inch, titolo, nota] = passi[k];
+    const riga = figma.createFrame(); riga.name = `Passo ${n}`; riga.resize(w, 270); riga.y = 405 + k * 270; riga.fills = []; f.appendChild(riga);
+    const cas = figma.createFrame(); cas.name = `Casella ${n}`; cas.resize(270, 270); await colora(cas, fondo); riga.appendChild(cas);
+    const nt = await testo(cas, "Numero", n, "numero-programma", inch, 0, 0, 270, { align: "CENTER" }); nt.y = (270 - nt.height) / 2;
+    const t = await testo(riga, "Passo", titolo, "nome-evento", "panna", 314, 0, 698);
+    const no = await testo(riga, "Spiegazione", nota, "nota", "panna", 314, 0, 698, { size: 28 });
+    impila([t, no], (270 - t.height - 14 - no.height) / 2, [14]);
+  }
+  await testo(f, "Piede", "Le vostre storie le ricondividiamo · #mottanatale", "nota", "ocra", MEZZA, h - 52 - 31, null);
+  return f;
+}
+async function artistaZenzerino(nome) {
+  const [w, h] = POST; const f = cornice(nome, w, h); await colora(f, "azzurro");
+  marchioPost(f, "verde");
+  await testo(f, "Nome dell'artista", "Angela a colori", "titolo-l", "verde-loggia", MEZZA, 198, 810);
+  await testo(f, "Chi è", "l'artista che ha disegnato Zenzerino", "frase", "inchiostro", MEZZA, 310, 900);
+  const foto = await arco(f, "Foto di Angela (Fill → Image)", CASELLA, 432, 540, 648, "panna");
+  await segnaposto(foto, "Foto di Angela\no di un suo disegno", 420);
+  tessera(f, "zenzerino", 675, 432, 270);   // fondo rosa: per questo la pagina è azzurra
+  await testo(f, "Profilo", "@profiloinstagram", "nota", "inchiostro", 705, 737, 340);
+  await riquadro(f, "Fascia", 0, 1080, w, 270, "verde-loggia");
+  await testo(f, "Su Angela", "Due righe su Angela: chi è, cosa disegna, dove trovare i suoi lavori.", "corpo", "panna", MEZZA, 1124, 900);
+  return f;
+}
+async function caroselloZenzerino() {
+  const c = await caccia(); c.name = "Zenzerino 1 di 6 · copertina · 1080×1350";
+  return [c, await fotoZenzerino("Zenzerino 2 di 6 · versione 1 · 1080×1350", 1, "Lo trovi così", "Nelle vetrine del centro"),
+          await fotoZenzerino("Zenzerino 3 di 6 · versione 2 · 1080×1350", 2, "O così", "In tre versioni diverse"),
+          await fotoZenzerino("Zenzerino 4 di 6 · versione 3 · 1080×1350", 3, "E anche così", "Quanti ne trovi?"),
+          await artistaZenzerino("Zenzerino 5 di 6 · Angela a colori · 1080×1350"),
+          await comeSiFa("Zenzerino 6 di 6 · come si fa · 1080×1350")];
+}
+
+// ---------- Contenuti nuovi per un file già in uso ----------
+// Non tocca niente di esistente: crea le cornici in una pagina "Nuovi – <data>" (sotto quelle già presenti, se la pagina c'è già).
+const NUOVI = { zenzerino: ["Carosello Zenzerino", caroselloZenzerino], giostra: ["Giostra dei cavalli", async () => [await giostra()]],
+                giorno12: ["Sabato 12 dicembre", () => caroselloGiorno(GIORNO_12)],
+                giorno19: ["Sabato 19 dicembre (con il simbolo del fuoco)", () => caroselloGiorno(datiGiorno(ASSETS.giorni.giorni.find(d => d.id === "19")))],
+                giorno23: ["Mercoledì 23 dicembre (con il percorso)", () => caroselloGiorno(datiGiorno(ASSETS.giorni.giorni.find(d => d.id === "23")))],
+                giorno24: ["Giovedì 24 dicembre (con Babbo Natale che scende)", () => caroselloGiorno(datiGiorno(ASSETS.giorni.giorni.find(d => d.id === "24")))] };
+async function nuovi(chiave) {
+  const [titolo, crea] = NUOVI[chiave];
+  await trovaComponenti();
+  const nome = `Motta Natalè · Nuovi – ${new Date().toLocaleDateString("it-IT", { day: "numeric", month: "long" })}`;
+  let p = figma.root.children.find(x => x.name === nome);
+  if (!p) { p = figma.createPage(); p.name = nome; }
+  await figma.setCurrentPageAsync(p);
+  const y0 = p.children.length ? Math.max(...p.children.map(n => n.y + n.height)) + 400 : 160;
+  await testo(p, "Titolo", titolo, "titolo-m", "verde-loggia", 0, y0 - 160, null);
+  const cornici = await crea(); inFila(p, cornici, y0);
+  figma.viewport.scrollAndZoomIntoView(cornici);
+  return `${titolo}: ${cornici.length} cornici nella pagina "${nome}"`;
+}
+
+// ---------- Caroselli dei giorni (figma/sorgente/giorni.json, pagine/CaroselliGiorni.html) ----------
+// Una pagina Figma per giorno, "Motta Natalè · <nome>". Non tocca niente di esistente: se la pagina c'è già, il carosello va sotto.
+function datiGiorno(d) {
+  const t = ASSETS.giorni.tessereSuVerde, k = d.inizioTessere;
+  return Object.assign({}, d, { tessere: t.slice(k).concat(t.slice(0, k)) });
+}
+async function caroselliGiorni() {
+  await trovaComponenti();
+  let n = 0, prima = null;
+  for (const d of ASSETS.giorni.giorni) {
+    const nome = `Motta Natalè · ${d.nome}`;
+    let p = figma.root.children.find(x => x.name === nome);
+    if (!p) { p = figma.createPage(); p.name = nome; }
+    await figma.setCurrentPageAsync(p);
+    const y0 = p.children.length ? Math.max(...p.children.map(k => k.y + k.height)) + 400 : 0;
+    const cornici = await caroselloGiorno(datiGiorno(d)); inFila(p, cornici, y0); n += cornici.length;
+    if (!prima) prima = p;
+  }
+  await figma.setCurrentPageAsync(prima);
+  return `${ASSETS.giorni.giorni.length} caroselli, ${n} cornici, una pagina per giorno`;
+}
+
+// ---------- Copertine delle storie in evidenza (pagine/Evidenza.html) ----------
+// 1080×1080, Instagram le ritaglia a cerchio. Arco 720×760 nel colore del giorno, numero che lo riempie, mese sopra.
+async function copertinaEvidenza([g, m, colore, inch]) {
+  const f = cornice(`Evidenza ${g} ${m === 12 ? "dicembre" : "gennaio"} · 1080×1080`, 1080, 1080);
+  await colora(f, colore === "verde-loggia" ? "rosso" : "verde-loggia");
+  const a = await arco(f, "Arco del giorno", 180, 160, 720, 760, colore);
+  const corpo = g < 10 ? 640 : 520;
+  const num = await testo(a, "Numero", String(g), "numero-arco", inch, 0, 0, 720, { align: "CENTER", size: corpo });
+  num.y = 760 - num.height + corpo * 0.034;
+  const me = await testo(a, "Mese", m === 12 ? "dic" : "gen", "etichetta", inch, 0, 0, 720, { align: "CENTER", size: 54, ls: 12 });
+  me.y = num.y - 30 - me.height;
+  return f;
+}
+async function copertineEvidenza() {
+  await trovaComponenti();
+  const nome = "Motta Natalè · Storie in evidenza";
+  let p = figma.root.children.find(x => x.name === nome);
+  if (!p) { p = figma.createPage(); p.name = nome; }
+  await figma.setCurrentPageAsync(p);
+  const y0 = p.children.length ? Math.max(...p.children.map(k => k.y + k.height)) + 400 : 0;
+  const cornici = [];
+  for (const d of ASSETS.giorni.evidenza) cornici.push(await copertinaEvidenza(d));
+  // due righe da sei
+  cornici.forEach((c, i) => { p.appendChild(c); c.x = (i % 6) * 1200; c.y = y0 + Math.floor(i / 6) * 1200; });
+  figma.viewport.scrollAndZoomIntoView(cornici);
+  return `${cornici.length} copertine nella pagina "${nome}"`;
+}
+
+// ---------- Auguri di Natale e di buon anno (pagine/Auguri.html) ----------
+// Fondo verde-loggia, arco in alto (panna con l'albero, o rosso con stella e 2027), sotto titolo, frase e hashtag, in fondo le tessere.
+const AUGURI = {
+  natale: { nome: "Auguri di Natale", titolo: "Buon Natale", frase: "Dalle vetrine e dalle piazze di Motta, auguri a tutte le famiglie.",
+            tessere: ["regalo", "campana", "abete", "cupola", "candela", "pallina", "portici", "stellina", "onda"] },
+  anno:   { nome: "Auguri di buon anno", titolo: "Buon anno", frase: "Grazie a chi ha vissuto il Natale nel centro di Motta.",
+            tessere: ["stellina", "portici", "corona", "onda", "pois", "cupola", "caramella", "campana", "regalo"] }
+};
+async function auguri(k, storiaV) {
+  const g = AUGURI[k], [w, h] = storiaV ? STORIA : POST, lato = storiaV ? 120 : CASELLA;
+  const f = cornice(`${g.nome} · ${storiaV ? "storia 1080×1920" : "post 1080×1350"}`, w, h); await colora(f, "verde-loggia");
+  if (storiaV) istanza(f, C["marchio-panna-ocra"], 405, 240, 270, "Marchio"); else marchioPost(f, "panna-ocra");
+  const [ax, ay, aw, ah] = storiaV ? [120, 480, 840, 720] : [CASELLA, CASELLA, 810, 675];
+  const a = await arco(f, "Arco", ax, ay, aw, ah, k === "natale" ? "panna" : "rosso");
+  if (k === "natale") {
+    const alb = istanza(a, C.albero, 0, 0, 560, "Albero"); alb.x = (aw - alb.width) / 2; alb.y = ah - alb.height + 2;
+  } else {
+    const num = await testo(a, "Anno", "2027", "numero-arco", "panna", 0, 0, aw, { align: "CENTER", size: storiaV ? 300 : 290 });
+    num.y = ah - num.height + 24;
+    const st = istanza(a, C.stella, 0, 0, 190, "Stella"); st.x = (aw - st.width) / 2; st.y = num.y - 28 - st.height;
+  }
+  const lw = storiaV ? 840 : 945, tx = storiaV ? 120 : MEZZA;
+  const t1 = await testo(f, "Titolo", g.titolo, "titolo-l", "panna", tx, 0, lw, { size: 130, lh: 92, ls: -2 });
+  const t2 = await testo(f, "Frase", g.frase, "frase", "panna", tx, 0, lw);
+  const t3 = await testo(f, "Hashtag", "#mottanatale", "info", "ocra", tx, 0, lw, { size: 32, ls: 2 }); t3.textCase = "ORIGINAL";
+  impila([t1, t2, t3], storiaV ? 1250 : 850, [30, 30]);
+  g.tessere.slice(0, storiaV ? 9 : 8).forEach((n, i) => tessera(f, n, i * lato, h - lato, lato));
+  return f;
+}
+
+// ---------- Pagine: una per tipo di contenuto ----------
+// "prefissi": i nomi delle cornici che appartengono al tipo (servono a dividere la vecchia pagina Template).
+const TIPI = [
+  { pagina: "Annuncio", prefissi: ["Annuncio"], crea: async () => [await annuncio()] },
+  { pagina: "Programma", prefissi: ["Programma"], crea: async () => [
+      await programma("1 di 4", EVENTI[0], "Scorri per le altre date →"),
+      await programma("2 di 4", EVENTI[1], "Scorri per le altre date →"),
+      await programma("3 di 4", EVENTI[2], "Scorri per le altre date →"),
+      await programma("4 di 4", EVENTI[3], "#mottanatale", "dicembre e gennaio")] },
+  { pagina: "Push Day", prefissi: ["Push Day"], crea: () => caroselloGiorno(PUSH_DAY) },
+  { pagina: "Il giorno", prefissi: ["Il giorno"], crea: () => caroselloGiorno(GIORNO_12) },
+  { pagina: "Storie", prefissi: ["Storia"], crea: async () => [await storia()] },
+  { pagina: "Pista di pattinaggio", prefissi: ["Pista"], crea: async () => [await pista()] },
+  { pagina: "Giostra dei cavalli", prefissi: ["Giostra"], crea: async () => [await giostra()] },
+  { pagina: "Botteghe", prefissi: ["Botteghe"], crea: () => botteghe() },
+  { pagina: "Sponsor", prefissi: ["Sponsor"], crea: async () => [await sponsor()] },
+  { pagina: "Offerto da", prefissi: ["Offerto da"], crea: async () => [await offertoDa()] },
+  { pagina: "Caccia a Zenzerino", prefissi: ["Caccia"], crea: async () => [await caccia()] },
+  { pagina: "Smaltiamo il panettone", prefissi: ["Smaltiamo"], crea: async () => [await panettone(false), await panettone(true)] },
+  { pagina: "Auguri", prefissi: ["Auguri"], crea: async () => [await auguri("natale", false), await auguri("natale", true), await auguri("anno", false), await auguri("anno", true)] }
+];
+const NOME_PAGINA = t => `Motta Natalè · ${t.pagina}`;
+function inFila(pagina, cornici, y = 0) {
+  let x = 0;
+  for (const c of cornici) { pagina.appendChild(c); c.x = x; c.y = y; x += c.width + 120; }
+}
+// I 40 negozi sotto i template delle botteghe.
+async function aggiungiBotteghe(pagina) {
+  if (pagina.children.some(n => n.name.startsWith("Botteghe #1"))) return 0;
+  const y0 = Math.max(0, ...pagina.children.map(n => n.y + n.height)) + 560;
+  return (await paginaBotteghe(pagina, y0)).length;
+}
+
 // ---------- Avvio ----------
+// Usa i componenti già creati nel file; se mancano, crea la pagina Componenti.
+async function trovaComponenti() {
+  await figma.loadAllPagesAsync();
+  for (const c of figma.root.findAllWithCriteria({ types: ["COMPONENT"] })) {
+    const m = c.name.match(/^(Tessera|Marchio|Illustrazione)\/(.+)$/);
+    const chiave = !m ? ({ "Albero": "albero", "Stella": "stella" })[c.name] : m[1] === "Illustrazione" ? m[2] : `${m[1].toLowerCase()}-${m[2]}`;
+    if (chiave && !C[chiave]) C[chiave] = c;
+  }
+  if (!C["marchio-verde"] || !C["tessera-regalo"] || !C.albero || !C.stella) {
+    const pComp = figma.createPage(); pComp.name = "Motta Natalè · Componenti";
+    await figma.setCurrentPageAsync(pComp);
+    await creaComponenti(pComp);
+  }
+}
+
+async function creaTutto() {
+  const pComp = figma.createPage(); pComp.name = "Motta Natalè · Componenti";
+  await figma.setCurrentPageAsync(pComp);
+  await creaComponenti(pComp);
+  let n = 0;
+  for (const t of TIPI) {
+    const p = figma.createPage(); p.name = NOME_PAGINA(t);
+    await figma.setCurrentPageAsync(p);
+    const cornici = await t.crea(); inFila(p, cornici); n += cornici.length;
+    if (t.pagina === "Botteghe") n += await aggiungiBotteghe(p);
+  }
+  await figma.setCurrentPageAsync(pComp);
+  return `${n} cornici in ${TIPI.length} pagine`;
+}
+
+// Comando "Aggiorna questo file": per un file dove il plugin è già stato lanciato. Sposta le cornici della vecchia pagina
+// "Template" nelle pagine per tipo (con le modifiche già fatte), poi aggiunge solo ciò che manca (auguri, i 40 negozi).
+async function aggiorna() {
+  await trovaComponenti();
+  const vecchia = figma.root.children.find(p => p.name === "Motta Natalè · Template");
+  let spostate = 0, nuove = 0, ultima = null;
+  for (const t of TIPI) {
+    let p = figma.root.children.find(x => x.name === NOME_PAGINA(t));
+    if (!p) { p = figma.createPage(); p.name = NOME_PAGINA(t); }
+    ultima = p;
+    const mie = vecchia ? vecchia.children.filter(n => t.prefissi.some(pr => n.name.startsWith(pr))) : [];
+    if (mie.length) {
+      // Conserva la disposizione: le cornici duplicate e spostate da parte restano dove erano, l'una rispetto all'altra.
+      const x0 = Math.min(...mie.map(n => n.x)), y0 = Math.min(...mie.map(n => n.y));
+      for (const n of mie) { const x = n.x - x0, y = n.y - y0; p.appendChild(n); n.x = x; n.y = y; }
+      spostate += mie.length;
+    } else if (!p.children.length) {
+      await figma.setCurrentPageAsync(p);
+      const cornici = await t.crea(); inFila(p, cornici); nuove += cornici.length;
+    }
+    if (t.pagina === "Botteghe") { await figma.setCurrentPageAsync(p); nuove += await aggiungiBotteghe(p); }
+  }
+  let resto = "";
+  if (vecchia) {
+    if (vecchia.children.length) resto = ` · ${vecchia.children.length} cornici rimaste in "Template" (nome non riconosciuto)`;
+    else { await figma.setCurrentPageAsync(ultima); vecchia.remove(); }
+  }
+  return `${spostate} cornici spostate, ${nuove} nuove${resto}`;
+}
+
 async function main() {
   await figma.loadFontAsync({ family: "Inter", style: "Regular" });
   await creaStiliColore();
   await creaStiliTesto();
-
-  const pComp = figma.createPage(); pComp.name = "Motta Natalè · Componenti";
-  await figma.setCurrentPageAsync(pComp);
-  await creaComponenti(pComp);
-
-  const pTpl = figma.createPage(); pTpl.name = "Motta Natalè · Template";
-  await figma.setCurrentPageAsync(pTpl);
-  const cornici = [];
-  cornici.push(await annuncio());
-  cornici.push(await programma("1 di 4", EVENTI[0], "Scorri per le altre date →"));
-  cornici.push(await programma("2 di 4", EVENTI[1], "Scorri per le altre date →"));
-  cornici.push(await programma("3 di 4", EVENTI[2], "Scorri per le altre date →"));
-  cornici.push(await programma("4 di 4", EVENTI[3], "#mottanatale", "dicembre e gennaio"));
-  for (const p of await caroselloGiorno(PUSH_DAY)) cornici.push(p);
-  for (const p of await caroselloGiorno(GIORNO_12)) cornici.push(p);
-  cornici.push(await storia());
-  cornici.push(await pista());
-  for (const b of await botteghe()) cornici.push(b);
-  cornici.push(await sponsor());
-  cornici.push(await offertoDa());
-  cornici.push(await caccia());
-  cornici.push(await panettone(false));
-  cornici.push(await panettone(true));
-
-  let x = 0;
-  for (const c of cornici) { pTpl.appendChild(c); c.x = x; c.y = 0; x += c.width + 120; }
-  figma.viewport.scrollAndZoomIntoView(cornici);
+  const esito = figma.command === "aggiorna" ? await aggiorna() : figma.command === "giorni" ? await caroselliGiorni() : figma.command === "evidenza" ? await copertineEvidenza() : NUOVI[figma.command] ? await nuovi(figma.command) : await creaTutto();
   if (STILE_SENZA_OPSZ) avvisi.push("Dimensione ottica 11 applicata a ogni testo Bodoni (gli stili di testo di questa versione di Figma non la salvano)");
-  figma.notify(`Motta Natalè: ${cornici.length} template creati` + (avvisi.length ? ` · ${avvisi.length} avvisi sui font` : ""), { timeout: 6000 });
+  figma.notify(`Motta Natalè: ${esito}` + (avvisi.length ? ` · ${avvisi.length} avvisi sui font` : ""), { timeout: 8000 });
   if (avvisi.length) console.warn(avvisi.join("\n"));
 }
 

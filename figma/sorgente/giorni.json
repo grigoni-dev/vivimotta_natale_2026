@@ -48,11 +48,11 @@
     },
     {
       "id": "23", "nome": "23 dicembre – Letture danzanti", "numero": 23, "sigla": "mer", "colore": "ocra", "inchiostro": "verde-loggia", "fondo": "verde-loggia", "inizioTessere": 2,
-      "titolo": "Mercoledì 23 dicembre", "corpoTitolo": 78, "frase": "letture danzanti", "info": "Dalla Cartoleria di Chiara · ore 18.00",
-      "invito": "Scorri per vedere cosa c'è →", "luogo": "Partenza dalla Cartoleria di Chiara",
+      "titolo": "Mercoledì 23 dicembre", "corpoTitolo": 78, "frase": "letture danzanti", "info": "Per le vie del centro · dalle 18.00",
+      "invito": "Scorri per vedere cosa c'è →", "luogo": "Per le vie del centro",
       "attivita": [
-        { "pre": "dalle", "ora": "18.00", "titolo": "Letture danzanti", "frase": "sulle note de «Lo Schiaccianoci»", "corpo": "Una passeggiata tra racconti e danze con i Lettori Pirati e le allieve del Centro Danza e Movimento, negli angoli più belli di Motta." },
-        { "pre": "il", "ora": "percorso", "parole": true, "titolo": "Le tappe", "frase": "cinque coreografie nel centro di Motta", "elenco": ["Cartoleria di Chiara: si balla in vetrina", "Sottoportico del Torresin: i fiocchi di neve", "Municipio: le piccole ballerine con i pacchi dono", "Piazza Duomo: i barattoli di lucette sul sagrato", "Palazzo La Loggia: i bastoncini bianchi e rossi"] }
+        { "pre": "dalle", "ora": "18.00", "titolo": "Letture danzanti", "frase": "racconti e danze tra le vie di Motta", "elenco": ["Letture dei Lettori Pirati", "Danze delle allieve del Centro Danza e Movimento", "Coreografie di Michela Casagrande, Giulia Defendi, Fernando Pasquini e Laura Zampieri"] },
+        { "pre": "il", "ora": "percorso", "parole": true, "titolo": "Le tappe", "frase": "sei coreografie nel centro di Motta", "luogo": "Partenza da Borgo Aleandro", "elenco": ["Borgo Aleandro, da Cartoleria di Chiara e Tagliati X Il Successo: «Il carillon»", "Sottoportico del Torresin: «Fiocchi di neve»", "Davanti al Municipio: «Fate dei doni»", "Davanti al Duomo: «Barattoli di lucciole»", "Piazza dei Granai: «Il Grinch»", "Loggia: «Dolci bastoncini»"] }
       ]
     },
     {

@@ -572,3 +572,20 @@ Nuovo carosello di sei pagine (`pagine/CaroselloPushDay.html`, regole in `design
 
   Il logo Doc ha un'altezza fissa (80% della casella): il file è così piccolo che altrimenti restava più piccolo dei loghi del terzo livello. Ingrandito così, in stampa si vede ancora di più la bassa risoluzione: serve il file originale. PDF e PNG riesportati.
 - **Gerarchia rivista, stesso giorno:** due livelli invece di tre. VRG Impianti da solo in una casella grande a tutta larghezza; sotto, Doc, Fratelli Bergamo e Ottica TMC in tre caselle uguali affiancate. Tolta l'altezza fissa del logo Doc. Vale per tutte e tre le versioni; PDF e PNG riesportati.
+
+---
+
+# 20 dicembre: letture danzanti del 23, nuove informazioni
+
+- **Copertina:** "Per le vie del centro · dalle 18.00" al posto della partenza dalla Cartoleria.
+- **Pagina 2, l'attività in primo piano:** "dalle 18.00 · Letture danzanti · racconti e danze tra le vie di Motta". Poi tre voci: letture dei Lettori Pirati; danze delle allieve del Centro Danza e Movimento; coreografie di Michela Casagrande, Giulia Defendi, Fernando Pasquini e Laura Zampieri. Tolto «Lo Schiaccianoci»: le musiche sono varie. Piede "Per le vie del centro".
+- **Pagina 3, il percorso:** sei tappe, compreso il Grinch ora confermato.
+  - Borgo Aleandro, da Cartoleria di Chiara e Tagliati X Il Successo: «Il carillon»;
+  - Sottoportico del Torresin: «Fiocchi di neve»;
+  - Davanti al Municipio: «Fate dei doni»;
+  - Davanti al Duomo: «Barattoli di lucciole»;
+  - Piazza dei Granai: «Il Grinch»;
+  - Loggia: «Dolci bastoncini».
+
+  Piede "Partenza da Borgo Aleandro".
+- PNG `post/2026-12-23-giorno-{1,2,3}.png` riesportati; plugin rigenerato (comando "Nuovo: carosello mercoledì 23 dicembre").

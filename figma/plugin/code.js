@@ -231,9 +231,9 @@ const EVENTI = [
   [[12, "sab", "verde-loggia", "panna", "Concerto dell'Orchestra dei Fiati della Livenza", "[ora] · Sotto la Loggia, con Babbo Natale"],
    [13, "dom", "azzurro", "inchiostro", "Christmas Gravel Ride", "[ora] · Con Zero 5 Bike Team"],
    [19, "sab", "ocra", "verde-loggia", "Festa dell'asilo con Babbo Natale", "[ora] · Animazione e concerto di Natale del gruppo TAM"]],
-  [[20, "dom", "verde-cupola", "inchiostro", "Mercatino dell'hobbistica e mercato natalizio", "[ora] · Della Pro Loco, giochi in legno, concerto di Evoluzione Musica"],
+  [[20, "dom", "verde-cupola", "inchiostro", "Mercatino dell'hobbistica e mercato natalizio", "[ora] · Della Pro Loco, con giochi in legno"],
    [23, "mer", "ocra", "verde-loggia", "Letture danzanti", "Ore 18.00 in piazza · Prenotazione obbligatoria"],
-   [24, "gio", "rosso", "panna", "Il pomeriggio della Pro Loco", "[ora] · [luogo]"]],
+   [24, "gio", "rosso", "panna", "La Vigilia con la Pro Loco", "Piazza Luzzatti · Mercatini tutto il giorno e, dalle 14.30, Mistero di Natale, concerto, Babbo Natale e spettacolo di fuoco (17.30)"]],
   [[26, "sab", "verde-loggia", "panna", "Smaltiamo il panettone", "Ore 9.30, parcheggio CIMIC · Corsa e camminata con Atletica Mottense"],
    [5, "mar", "azzurro", "inchiostro", "Pan e Vin", "[ora] · A cura del CAI Motta"],
    [6, "mer", "ocra", "verde-loggia", "Elfifania", "[ora] · Con il rinfresco della Pro Loco"]]
@@ -278,6 +278,9 @@ function filoLampadine(i, N) {
 
 async function caroselloGiorno(g) {
   const [w, h] = POST, N = g.attivita.length + 1, out = [];
+  // testata "casella-marchio": casella del giorno a sinistra e marchio a destra, come nelle grafiche del 19 e del 20
+  const scambiata = g.testata === "casella-marchio";
+  const marchioGiorno = f => scambiata ? istanza(f, C["marchio-panna-ocra"], 808, 85, 187, "Marchio") : marchioPost(f, "panna-ocra");
   const alto = (f, i) => {
     if (g.lampadine) {
       const n = figma.createNodeFromSvg(filoLampadine(i, N)); n.name = "Filo di lampadine (continua nella pagina dopo)"; f.appendChild(n); n.x = 0; n.y = 0;
@@ -296,7 +299,7 @@ async function caroselloGiorno(g) {
   const num = await testo(a, "Numero del giorno", String(g.numero), "numero-arco", g.inchiostro, 0, 0, 810, { align: "CENTER", size: corpoNum });
   num.y = 560 - num.height + corpoNum * 0.034;
   alto(c, 0);
-  marchioPost(c, "panna-ocra");
+  marchioGiorno(c);
   const t1 = await testo(c, "Titolo", g.titolo, "titolo-l", "panna", MEZZA, 0, 945, { size: g.corpoTitolo || 112 });
   const t2 = await testo(c, "Frase", g.frase, "frase", "ocra", MEZZA, 0, 945);
   const t3 = await testo(c, "Giorno, luogo e ora", g.info, "info", "panna", MEZZA, 0, 945, { size: 30 });
@@ -307,8 +310,8 @@ async function caroselloGiorno(g) {
   for (const [i, m] of g.attivita.entries()) {
     const f = cornice(`${g.nome} · ${i + 2} di ${N} · 1080×1350`, w, h); await colora(f, g.fondo);
     alto(f, i + 1);
-    marchioPost(f, "panna-ocra");
-    const gi = figma.createFrame(); gi.name = "Casella del giorno"; gi.resize(CASELLA, CASELLA); gi.x = w - MEZZA - CASELLA; gi.y = 54; await colora(gi, g.colore); f.appendChild(gi);
+    marchioGiorno(f);
+    const gi = figma.createFrame(); gi.name = "Casella del giorno"; gi.resize(CASELLA, CASELLA); gi.x = scambiata ? MEZZA : w - MEZZA - CASELLA; gi.y = scambiata ? 41 : 54; await colora(gi, g.colore); f.appendChild(gi);
     const sg = await testo(gi, "Giorno", g.sigla, "etichetta", g.inchiostro, 0, 22, CASELLA, { align: "CENTER" });
     const ng = await testo(gi, "Numero", String(g.numero), "numero-programma", g.inchiostro, 0, 0, CASELLA, { align: "CENTER", size: 76 }); ng.y = sg.y + sg.height + 4;
     // ora: "ore" in corsivo ocra, poi l'ora in grande sulla stessa linea di base
@@ -360,6 +363,22 @@ const GIORNO_12 = {
   attivita: [
     { pre: "ore", ora: "[ora]", titolo: "Concerto dell'Orchestra dei Fiati della Livenza", corpo: "[Una riga sul concerto: cosa suonano, quanto dura.]" },
     { pre: "ore", ora: "[ora]", titolo: "Arriva Babbo Natale", corpo: "[Una riga su cosa succede: foto, letterine, caramelle.]" },
+  ],
+};
+
+const GIORNO_24 = {
+  nome: "Il giorno (24 dicembre)", numero: 24, sigla: "gio", colore: "rosso", inchiostro: "panna", fondo: "verde-loggia",
+  // stessa fascia del 19 e del 20: mai una tessera a fondo verde (il fondo del post), mai due fondi uguali vicini
+  tessere: ["caramella", "regalo", "campana", "abete", "cupola", "candela", "pallina", "portici", "stellina", "onda", "corona", "pois"],
+  testata: "casella-marchio",
+  titolo: "La Vigilia di Natale", corpoTitolo: 96, frase: "con il pomeriggio della Pro Loco", info: "Giovedì 24 dicembre · Piazza Luzzatti",
+  invito: "Scorri per vedere cosa c'è →", luogo: "Piazza Luzzatti",
+  attivita: [
+    { pre: "tutto", ora: "il giorno", parole: true, titolo: "I mercatini", elenco: ["Artigianato e antiquariato", "Il mercatino dei bambini", "Dolciumi e idee regalo"] },
+    { pre: "ore", ora: "14.30", titolo: "Mistero di Natale", frase: "per la signora giraffa", corpo: "Lettura a indizi tra le vie del centro con laboratorio finale, a cura di Erika de Pieri. Ritrovo in piazza e consegna del kit dell'investigatore (mappa e taccuino)." },
+    { pre: "ore", ora: "15.00", titolo: "Concerto di Natale", corpo: "Con l'associazione Evoluzione Musica e i suoi allievi." },
+    { pre: "ore", ora: "15.30", titolo: "Arriva Babbo Natale", frase: "con la slitta", elenco: ["Truccabimbi", "Baby dance con l'elfo", "Le letterine per Babbo Natale"] },
+    { pre: "ore", ora: "17.30", titolo: "Lo spettacolo di fuoco", corpo: "Fachirismo, sfera contact, attrezzi infuocati e il gran finale con lo sputafuoco." },
   ],
 };
 
@@ -569,6 +588,7 @@ async function main() {
   cornici.push(await programma("4 di 4", EVENTI[3], "#mottanatale", "dicembre e gennaio"));
   for (const p of await caroselloGiorno(PUSH_DAY)) cornici.push(p);
   for (const p of await caroselloGiorno(GIORNO_12)) cornici.push(p);
+  for (const p of await caroselloGiorno(GIORNO_24)) cornici.push(p);
   cornici.push(await storia());
   cornici.push(await pista());
   for (const b of await botteghe()) cornici.push(b);

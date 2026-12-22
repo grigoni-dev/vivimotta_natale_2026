@@ -36,9 +36,11 @@ function caroselloGiorno(g) {
   const marchio = `<img class="abs marchio" src="../design-system/marchio/marchio-panna-ocra.svg" alt="Motta Natalè">`;
   const stella = `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z" fill="var(--ocra)"/></svg>`;
   const stile = `background:var(${g.fondo})`;
+  // testata "casella-marchio": casella del giorno a sinistra e marchio a destra, come nelle grafiche del 19 e del 20
+  const cg = g.testata === "casella-marchio" ? "post cg scambiata" : "post cg";
 
   const copertina = `
-<div class="cornice"><div class="post cg" style="${stile}">
+<div class="cornice"><div class="${cg}" style="${stile}">
   ${marchio}
   <div class="abs arco finestra" style="background:var(${g.colore})"><div class="numero-xl" style="color:var(${g.inchiostro})${String(g.numero).length > 1 ? ";font-size:520px;margin-bottom:-18px" : ""}">${g.numero}</div></div>
   ${alto(0)}
@@ -51,7 +53,7 @@ function caroselloGiorno(g) {
 </div></div>`;
 
   const interne = g.attivita.map((m, i) => `
-<div class="cornice"><div class="post cg" style="${stile}">
+<div class="cornice"><div class="${cg}" style="${stile}">
   ${marchio}
   <div class="abs casella giorno" style="background:var(${g.colore});color:var(${g.inchiostro})"><span class="m">${g.sigla}</span><span class="n">${g.numero}</span></div>
   ${alto(i + 1)}

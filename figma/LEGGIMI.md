@@ -11,11 +11,12 @@ Il plugin in `plugin/` costruisce dentro un file Figma tutto il necessario per p
   - le otto versioni del marchio (quattro su due righe, quattro su una riga);
   - l'albero e la stella;
   - le illustrazioni: pattino, panettone, i due corridori.
-- **Pagina "Motta Natalè · Template":** 23 post a misura reale, con testi modificabili e livelli con il nome di cosa contengono:
+- **Pagina "Motta Natalè · Template":** 29 post a misura reale, con testi modificabili e livelli con il nome di cosa contengono:
   - Annuncio;
   - Programma (4 pagine);
   - Push Day, 5 dicembre (5 pagine, con il filo di lampadine);
   - Il giorno, esempio sul 12 dicembre (3 pagine, con la fascia di tessere);
+  - Il giorno, 24 dicembre (6 pagine, con i testi definitivi);
   - Storia;
   - Pista di pattinaggio;
   - Botteghe: copertina, scheda e articolo;

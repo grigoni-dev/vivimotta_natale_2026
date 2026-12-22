@@ -349,3 +349,14 @@ Nuovo carosello di sei pagine (`pagine/CaroselloPushDay.html`, regole in `design
 - **Correzione:** dopo l'aggiunta dei marchi su una riga il plugin si sarebbe fermato: il fondo dei nuovi marchi non era definito. Ora prendono lo stesso fondo delle versioni su due righe.
 - **Verifica:** il plugin è stato eseguito per intero su un Figma simulato, per controllare nomi, stili e intervalli di testo. Non è ancora stato provato nell'app Figma vera.
 - **Istruzioni:** in `figma/LEGGIMI.md` ci sono l'elenco aggiornato e come fare il carosello di un giorno nuovo.
+
+---
+
+# Vigilia in Piazza Luzzatti — 24 dicembre (22 dicembre)
+
+- **Carosello del 24** (`pagine/CaroselloGiorno-24.html`, PNG in `post/2026-12-24-vigilia-1…6.png`): copertina più cinque attività spostate da altri giorni, in ordine di orario.
+  - Mercatini tutto il giorno, 14.30 Mistero di Natale, 15.00 Concerto di Evoluzione Musica, 15.30 Babbo Natale con la slitta, 17.30 spettacolo di fuoco.
+  - Il pomeriggio della Pro Loco è citato in copertina.
+  - Casella del giorno a sinistra e marchio a destra, come nelle grafiche del 19 e del 20 (`testata: "casella-marchio"`).
+- **Programma e locandina:** aggiornata la riga del 24; tolto il concerto di Evoluzione Musica dal 20, perché spostato. PDF della locandina riesportato.
+- **Plugin Figma:** aggiunto il carosello del 24 (`GIORNO_24`), ora 29 template. Provato su un Figma simulato, non nell'app vera.

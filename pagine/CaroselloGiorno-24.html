@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaroselloGiorno · 24 dicembre</title>
+<link rel="stylesheet" href="../design-system/tokens.css">
+<link rel="stylesheet" href="campagna.css">
+<script src="carosello-giorno.js"></script>
+</head>
+<body>
+<div class="foglio" id="pagine"></div>
+<script>
+// Carosello della Vigilia, 24 dicembre (colore fisso rosso, quindi fondo verde-loggia). Gli stessi dati sono nel plugin Figma (GIORNO_24).
+caroselloGiorno({
+  numero: 24, sigla: "gio", colore: "--rosso", inchiostro: "--panna", fondo: "--verde-loggia",
+  // stessa fascia del 19 e del 20: mai una tessera a fondo verde (il fondo del post), mai due fondi uguali vicini
+  tessere: ["caramella", "regalo", "campana", "abete", "cupola", "candela", "pallina", "portici", "stellina", "onda", "corona", "pois"],
+  testata: "casella-marchio",
+  titolo: "La Vigilia di Natale", corpoTitolo: 96, frase: "con il pomeriggio della Pro Loco", info: "Giovedì 24 dicembre · Piazza Luzzatti",
+  invito: "Scorri per vedere cosa c'è →", luogo: "Piazza Luzzatti",
+  attivita: [
+    { pre: "tutto", ora: "il giorno", parole: true, titolo: "I mercatini", elenco: ["Artigianato e antiquariato", "Il mercatino dei bambini", "Dolciumi e idee regalo"] },
+    { pre: "ore", ora: "14.30", titolo: "Mistero di Natale", frase: "per la signora giraffa", corpo: "Lettura a indizi tra le vie del centro con laboratorio finale, a cura di Erika de Pieri. Ritrovo in piazza e consegna del kit dell'investigatore (mappa e taccuino)." },
+    { pre: "ore", ora: "15.00", titolo: "Concerto di Natale", corpo: "Con l'associazione Evoluzione Musica e i suoi allievi." },
+    { pre: "ore", ora: "15.30", titolo: "Arriva Babbo Natale", frase: "con la slitta", elenco: ["Truccabimbi", "Baby dance con l'elfo", "Le letterine per Babbo Natale"] },
+    { pre: "ore", ora: "17.30", titolo: "Lo spettacolo di fuoco", corpo: "Fachirismo, sfera contact, attrezzi infuocati e il gran finale con lo sputafuoco." },
+  ],
+  didascalia: "Carosello del 24 dicembre 1080×1350 · copertina e cinque attività in ordine di orario, tutte in Piazza Luzzatti.",
+});
+</script>
+</body>
+</html>

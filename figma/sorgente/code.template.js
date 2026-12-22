@@ -231,9 +231,9 @@ const EVENTI = [
   [[12, "sab", "verde-loggia", "panna", "Concerto dell'Orchestra dei Fiati della Livenza", "[ora] · Sotto la Loggia, con Babbo Natale"],
    [13, "dom", "azzurro", "inchiostro", "Christmas Gravel Ride", "[ora] · Con Zero 5 Bike Team"],
    [19, "sab", "ocra", "verde-loggia", "Festa dell'asilo con Babbo Natale", "[ora] · Animazione e concerto di Natale del gruppo TAM"]],
-  [[20, "dom", "verde-cupola", "inchiostro", "Mercatino dell'hobbistica e mercato natalizio", "[ora] · Della Pro Loco, giochi in legno, concerto di Evoluzione Musica"],
+  [[20, "dom", "verde-cupola", "inchiostro", "Mercatino dell'hobbistica e mercato natalizio", "[ora] · Della Pro Loco, con giochi in legno"],
    [23, "mer", "ocra", "verde-loggia", "Letture danzanti", "Ore 18.00 in piazza · Prenotazione obbligatoria"],
-   [24, "gio", "rosso", "panna", "Il pomeriggio della Pro Loco", "[ora] · [luogo]"]],
+   [24, "gio", "rosso", "panna", "La Vigilia con la Pro Loco", "Piazza Luzzatti · Mercatini tutto il giorno e, dalle 14.30, Mistero di Natale, concerto, Babbo Natale e spettacolo di fuoco (17.30)"]],
   [[26, "sab", "verde-loggia", "panna", "Smaltiamo il panettone", "Ore 9.30, parcheggio CIMIC · Corsa e camminata con Atletica Mottense"],
    [5, "mar", "azzurro", "inchiostro", "Pan e Vin", "[ora] · A cura del CAI Motta"],
    [6, "mer", "ocra", "verde-loggia", "Elfifania", "[ora] · Con il rinfresco della Pro Loco"]]
@@ -278,6 +278,9 @@ function filoLampadine(i, N) {
 
 async function caroselloGiorno(g) {
   const [w, h] = POST, N = g.attivita.length + 1, out = [];
+  // testata "casella-marchio": casella del giorno a sinistra e marchio a destra, come nelle grafiche del 19 e del 20
+  const scambiata = g.testata === "casella-marchio";
+  const marchioGiorno = f => scambiata ? istanza(f, C["marchio-panna-ocra"], 808, 85, 187, "Marchio") : marchioPost(f, "panna-ocra");
   const alto = (f, i) => {
     if (g.lampadine) {
       const n = figma.createNodeFromSvg(filoLampadine(i, N)); n.name = "Filo di lampadine (continua nella pagina dopo)"; f.appendChild(n); n.x = 0; n.y = 0;
@@ -296,7 +299,7 @@ async function caroselloGiorno(g) {
   const num = await testo(a, "Numero del giorno", String(g.numero), "numero-arco", g.inchiostro, 0, 0, 810, { align: "CENTER", size: corpoNum });
   num.y = 560 - num.height + corpoNum * 0.034;
   alto(c, 0);
-  marchioPost(c, "panna-ocra");
+  marchioGiorno(c);
   const t1 = await testo(c, "Titolo", g.titolo, "titolo-l", "panna", MEZZA, 0, 945, { size: g.corpoTitolo || 112 });
   staInRighe(t1, 1, 60);   // il titolo della copertina sta su una riga
   const t2 = await testo(c, "Frase", g.frase, "frase", "ocra", MEZZA, 0, 945);
@@ -308,8 +311,8 @@ async function caroselloGiorno(g) {
   for (const [i, m] of g.attivita.entries()) {
     const f = cornice(`${g.nome} · ${i + 2} di ${N} · 1080×1350`, w, h); await colora(f, g.fondo);
     alto(f, i + 1);
-    marchioPost(f, "panna-ocra");
-    const gi = figma.createFrame(); gi.name = "Casella del giorno"; gi.resize(CASELLA, CASELLA); gi.x = w - MEZZA - CASELLA; gi.y = 54; await colora(gi, g.colore); f.appendChild(gi);
+    marchioGiorno(f);
+    const gi = figma.createFrame(); gi.name = "Casella del giorno"; gi.resize(CASELLA, CASELLA); gi.x = scambiata ? MEZZA : w - MEZZA - CASELLA; gi.y = scambiata ? 41 : 54; await colora(gi, g.colore); f.appendChild(gi);
     const sg = await testo(gi, "Giorno", g.sigla, "etichetta", g.inchiostro, 0, 22, CASELLA, { align: "CENTER" });
     const ng = await testo(gi, "Numero", String(g.numero), "numero-programma", g.inchiostro, 0, 0, CASELLA, { align: "CENTER", size: 76 }); ng.y = sg.y + sg.height + 4;
     // ora: "ore" in corsivo ocra, poi l'ora in grande sulla stessa linea di base
@@ -379,6 +382,22 @@ const GIORNO_12 = {
   attivita: [
     { pre: "dalle", ora: "15.00", titolo: "Il pomeriggio dei bambini", elenco: ["Laboratorio creativo di addobbi natalizi con l'elfo", "Foto ricordo e letterine per Babbo Natale", "Baby dance natalizia con l'elfo"] },
     { pre: "ore", ora: "17.00", titolo: "Concerto di Natale", corpo: "Suonano gli allievi della Scuola di Musica dell'Orchestra di Fiati della Livenza. Dirige Stefano Ervas.", logo: "orchestra-fiati-livenza" },
+  ],
+};
+
+const GIORNO_24 = {
+  nome: "Il giorno (24 dicembre)", numero: 24, sigla: "gio", colore: "rosso", inchiostro: "panna", fondo: "verde-loggia",
+  // stessa fascia del 19 e del 20: mai una tessera a fondo verde (il fondo del post), mai due fondi uguali vicini
+  tessere: ["caramella", "regalo", "campana", "abete", "cupola", "candela", "pallina", "portici", "stellina", "onda", "corona", "pois"],
+  testata: "casella-marchio",
+  titolo: "La Vigilia di Natale", corpoTitolo: 96, frase: "con il pomeriggio della Pro Loco", info: "Giovedì 24 dicembre · Piazza Luzzatti",
+  invito: "Scorri per vedere cosa c'è →", luogo: "Piazza Luzzatti",
+  attivita: [
+    { pre: "tutto", ora: "il giorno", parole: true, titolo: "I mercatini", elenco: ["Artigianato e antiquariato", "Il mercatino dei bambini", "Dolciumi e idee regalo"] },
+    { pre: "ore", ora: "14.30", titolo: "Mistero di Natale", frase: "per la signora giraffa", corpo: "Lettura a indizi tra le vie del centro con laboratorio finale, a cura di Erika de Pieri. Ritrovo in piazza e consegna del kit dell'investigatore (mappa e taccuino)." },
+    { pre: "ore", ora: "15.00", titolo: "Concerto di Natale", corpo: "Con l'associazione Evoluzione Musica e i suoi allievi." },
+    { pre: "ore", ora: "15.30", titolo: "Arriva Babbo Natale", frase: "con la slitta", elenco: ["Truccabimbi", "Baby dance con l'elfo", "Le letterine per Babbo Natale"] },
+    { pre: "ore", ora: "17.30", titolo: "Lo spettacolo di fuoco", corpo: "Fachirismo, sfera contact, attrezzi infuocati e il gran finale con lo sputafuoco." },
   ],
 };
 
@@ -486,17 +505,24 @@ async function panettone(storia) {
   return f;
 }
 
-async function storia() {
-  const [w, h] = STORIA; const f = cornice("Storia · 1080×1920", w, h); await colora(f, "verde-loggia");
+const STORIA_5 = { nome: "Storia", numero: 5, titolo: "Luci accese,\npista aperta", corpo: "Musica, pattinaggio gratuito, Babbo Natale e il presepe.", info: "Sabato 5 dicembre · [luogo]" };
+const STORIA_24 = {
+  nome: "Storia (24 dicembre)", numero: 24, corpoNumero: 600, corpoTitolo: 88, corpoInfo: 32,
+  titolo: "La Vigilia di Natale", frase: "con il pomeriggio della Pro Loco",
+  corpo: "Mercatini tutto il giorno. 14.30 Mistero di Natale, 15.00 concerto, 15.30 Babbo Natale con la slitta, 17.30 spettacolo di fuoco.", info: "Giovedì 24 dicembre · Piazza Luzzatti",
+};
+async function storia(s) {
+  const [w, h] = STORIA; const f = cornice(`${s.nome} · 1080×1920`, w, h); await colora(f, "verde-loggia");
   istanza(f, C["marchio-panna-ocra"], 405, 240, 270, "Marchio");
   await testo(f, "Oggi", "oggi è il", "frase", "panna", 0, 406, w, { align: "CENTER", size: 60 });
   const a = await arco(f, "Arco del giorno (colore fisso del giorno)", 120, 480, 840, 720, "rosso");
-  const num = await testo(a, "Numero del giorno", "5", "numero-arco", "panna", 0, 0, 840, { align: "CENTER", size: 780 });
-  num.y = 720 - num.height + 28;
-  const t1 = await testo(f, "Titolo", "Luci accese,\npista aperta", "titolo-l", "panna", 120, 0, 840);
-  const t2 = await testo(f, "Descrizione", "Musica, pattinaggio gratuito, Babbo Natale e il presepe.", "corpo", "panna", 120, 0, 840);
-  const t3 = await testo(f, "Data e luogo", "Sabato 5 dicembre · [luogo]", "info", "ocra", 120, 0, 840);
-  impila([t1, t2, t3], 1236, [16, 18]);
+  const num = await testo(a, "Numero del giorno", String(s.numero), "numero-arco", "panna", 0, 0, 840, { align: "CENTER", size: s.corpoNumero || 780 });
+  num.y = 720 - num.height + (s.corpoNumero || 780) * 0.036;
+  const t1 = await testo(f, "Titolo", s.titolo, "titolo-l", "panna", 120, 0, 840, s.corpoTitolo ? { size: s.corpoTitolo } : {});
+  const fr = s.frase ? await testo(f, "Frase", s.frase, "frase", "ocra", 120, 0, 840) : null;
+  const t2 = await testo(f, "Descrizione", s.corpo, "corpo", "panna", 120, 0, 840);
+  const t3 = await testo(f, "Data e luogo", s.info, "info", "ocra", 120, 0, 840, s.corpoInfo ? { size: s.corpoInfo } : {});
+  if (fr) impila([t1, fr, t2, t3], 1236, [16, 16, 22]); else impila([t1, t2, t3], 1236, [16, 18]);
   return f;
 }
 
@@ -704,7 +730,7 @@ const NUOVI = { zenzerino: ["Carosello Zenzerino", caroselloZenzerino], giostra:
                 giorno12: ["Sabato 12 dicembre", () => caroselloGiorno(GIORNO_12)],
                 giorno19: ["Sabato 19 dicembre (con il simbolo del fuoco)", () => caroselloGiorno(datiGiorno(ASSETS.giorni.giorni.find(d => d.id === "19")))],
                 giorno23: ["Mercoledì 23 dicembre (con il percorso)", () => caroselloGiorno(datiGiorno(ASSETS.giorni.giorni.find(d => d.id === "23")))],
-                giorno24: ["Giovedì 24 dicembre (con Babbo Natale che scende)", () => caroselloGiorno(datiGiorno(ASSETS.giorni.giorni.find(d => d.id === "24")))] };
+                giorno24: ["Giovedì 24 dicembre, la Vigilia (carosello e storia)", async () => [...await caroselloGiorno(GIORNO_24), await storia(STORIA_24)]] };
 async function nuovi(chiave) {
   const [titolo, crea] = NUOVI[chiave];
   await trovaComponenti();
@@ -728,17 +754,18 @@ function datiGiorno(d) {
 async function caroselliGiorni() {
   await trovaComponenti();
   let n = 0, prima = null;
-  for (const d of ASSETS.giorni.giorni) {
+  const lista = ASSETS.giorni.giorni.map(datiGiorno).concat([GIORNO_24]);
+  for (const d of lista) {
     const nome = `Motta Natalè · ${d.nome}`;
     let p = figma.root.children.find(x => x.name === nome);
     if (!p) { p = figma.createPage(); p.name = nome; }
     await figma.setCurrentPageAsync(p);
     const y0 = p.children.length ? Math.max(...p.children.map(k => k.y + k.height)) + 400 : 0;
-    const cornici = await caroselloGiorno(datiGiorno(d)); inFila(p, cornici, y0); n += cornici.length;
+    const cornici = await caroselloGiorno(d); inFila(p, cornici, y0); n += cornici.length;
     if (!prima) prima = p;
   }
   await figma.setCurrentPageAsync(prima);
-  return `${ASSETS.giorni.giorni.length} caroselli, ${n} cornici, una pagina per giorno`;
+  return `${lista.length} caroselli, ${n} cornici, una pagina per giorno`;
 }
 
 // ---------- Copertine delle storie in evidenza (pagine/Evidenza.html) ----------
@@ -809,8 +836,8 @@ const TIPI = [
       await programma("3 di 4", EVENTI[2], "Scorri per le altre date →"),
       await programma("4 di 4", EVENTI[3], "#mottanatale", "dicembre e gennaio")] },
   { pagina: "Push Day", prefissi: ["Push Day"], crea: () => caroselloGiorno(PUSH_DAY) },
-  { pagina: "Il giorno", prefissi: ["Il giorno"], crea: () => caroselloGiorno(GIORNO_12) },
-  { pagina: "Storie", prefissi: ["Storia"], crea: async () => [await storia()] },
+  { pagina: "Il giorno", prefissi: ["Il giorno"], crea: async () => [...await caroselloGiorno(GIORNO_12), ...await caroselloGiorno(GIORNO_24)] },
+  { pagina: "Storie", prefissi: ["Storia"], crea: async () => [await storia(STORIA_5), await storia(STORIA_24)] },
   { pagina: "Pista di pattinaggio", prefissi: ["Pista"], crea: async () => [await pista()] },
   { pagina: "Giostra dei cavalli", prefissi: ["Giostra"], crea: async () => [await giostra()] },
   { pagina: "Botteghe", prefissi: ["Botteghe"], crea: () => botteghe() },

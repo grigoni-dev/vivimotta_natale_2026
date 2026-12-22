@@ -42,7 +42,6 @@
       "invito": "Scorri per vedere cosa c'è →", "luogo": "In centro",
       "attivita": [
         { "pre": "tutto", "ora": "il giorno", "parole": true, "titolo": "I mercatini", "elenco": ["Artigianato e antiquariato", "Il mercatino dei bambini", "Dolciumi e idee regalo"] },
-        { "pre": "ore", "ora": "15.00", "titolo": "Concerto di Natale", "corpo": "Con l'associazione Evoluzione Musica." },
         { "pre": "nel", "ora": "pomeriggio", "parole": true, "titolo": "Giochi in legno", "corpo": "Giochi e intrattenimento con La Ludobussola." }
       ]
     },
@@ -53,15 +52,6 @@
       "attivita": [
         { "pre": "dalle", "ora": "18.00", "titolo": "Letture danzanti", "frase": "racconti e danze tra le vie di Motta", "elenco": ["Letture dei Lettori Pirati", "Danze delle allieve del Centro Danza e Movimento", "Coreografie di Michela Casagrande, Giulia Defendi, Fernando Pasquini e Laura Zampieri"] },
         { "pre": "il", "ora": "percorso", "parole": true, "titolo": "Le tappe", "frase": "sei coreografie nel centro di Motta", "luogo": "Partenza da Borgo Aleandro", "elenco": ["Borgo Aleandro, da Cartoleria di Chiara e Tagliati X Il Successo: «Il carillon»", "Sottoportico del Torresin: «Fiocchi di neve»", "Davanti al Municipio: «Fate dei doni»", "Davanti al Duomo: «Barattoli di lucciole»", "Piazza dei Granai: «Il Grinch»", "Loggia: «Dolci bastoncini»"] }
-      ]
-    },
-    {
-      "id": "24", "nome": "24 dicembre – Tanti auguri in piazza", "numero": 24, "sigla": "gio", "colore": "rosso", "inchiostro": "panna", "fondo": "verde-loggia", "inizioTessere": 5,
-      "titolo": "Giovedì 24 dicembre", "corpoTitolo": 86, "frase": "tanti auguri in piazza", "info": "In piazza · ore [ora]",
-      "invito": "Scorri per vedere cosa c'è →", "luogo": "In piazza",
-      "attivita": [
-        { "pre": "in", "ora": "piazza", "parole": true, "titolo": "Lo stand della Pro Loco", "corpo": "Da mangiare e da bere per farsi gli auguri insieme." },
-        { "pre": "ore", "ora": "[ora]", "titolo": "Scende Babbo Natale", "corpo": "La discesa di Babbo Natale in piazza.", "simbolo": "slitta" }
       ]
     }
   ]

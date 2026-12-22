@@ -589,3 +589,19 @@ Nuovo carosello di sei pagine (`pagine/CaroselloPushDay.html`, regole in `design
 
   Piede "Partenza da Borgo Aleandro".
 - PNG `post/2026-12-23-giorno-{1,2,3}.png` riesportati; plugin rigenerato (comando "Nuovo: carosello mercoledì 23 dicembre").
+
+---
+
+# Vigilia in Piazza Luzzatti — 24 dicembre (22 dicembre)
+
+- **Carosello del 24** (`pagine/CaroselloGiorno-24.html`, PNG in `post/2026-12-24-vigilia-1…6.png`): copertina più cinque attività spostate da altri giorni, in ordine di orario.
+  - Mercatini tutto il giorno, 14.30 Mistero di Natale, 15.00 Concerto di Evoluzione Musica, 15.30 Babbo Natale con la slitta, 17.30 spettacolo di fuoco.
+  - Il pomeriggio della Pro Loco è citato in copertina.
+  - Casella del giorno a sinistra e marchio a destra, come nelle grafiche del 19 e del 20 (`testata: "casella-marchio"`).
+- **Programma e locandina:** aggiornata la riga del 24; tolto il concerto di Evoluzione Musica dal 20, perché spostato. PDF della locandina riesportato.
+- **Plugin Figma:** aggiunto il carosello del 24 e la storia del 24 (`GIORNO_24`, `STORIA_24`), ora 30 template. Provato su un Figma simulato, non nell'app vera.
+- **Storia del 24** (`pagine/Storia-24.html`, PNG in `post/2026-12-24-vigilia-storia.png`): da pubblicare la mattina della Vigilia, con gli orari in una sola frase e la fascia in basso libera per lo sticker.
+- **Unione con main (22 dicembre):** il lavoro era su un ramo partito dal 20 novembre. Tenute le versioni di main per gli altri giorni, portate solo le parti del 24.
+  - Il carosello del 24 non è più in `figma/sorgente/giorni.json`: viene da `GIORNO_24`. Il comando "Nuovo: caroselli dei giorni" lo crea da lì; "Nuovo: carosello giovedì 24 dicembre (la Vigilia)" crea carosello e storia.
+  - Tolto il concerto di Evoluzione Musica anche dal carosello del 20 (ora tre pagine) e dalla locandina; sistemata la riga del 24 nella locandina con gli orari in grassetto.
+  - Tolti i PNG ormai superati `post/2026-12-24-giorno-1…3.png` ("Tanti auguri in piazza") e `post/2026-12-20-giorno-4.png`.

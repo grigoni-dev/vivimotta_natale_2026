@@ -15,8 +15,8 @@ Il plugin in `plugin/` costruisce dentro un file Figma tutto il necessario per p
   - Annuncio;
   - Programma (4 pagine);
   - Push Day, 5 dicembre (5 pagine, con il filo di lampadine);
-  - Il giorno, esempio sul 12 dicembre (3 pagine, con la fascia di tessere);
-  - Storie;
+  - Il giorno: esempio sul 12 dicembre (3 pagine, con la fascia di tessere) e Vigilia del 24 dicembre (6 pagine, con i testi definitivi);
+  - Storie: esempio sul 5 e storia del 24 dicembre;
   - Pista di pattinaggio;
   - Giostra dei cavalli;
   - Botteghe: copertina, scheda e articolo; sotto, i 4 caroselli con i 40 negozi già scritti (mancano le foto);
@@ -59,10 +59,10 @@ I comandi che iniziano con **Nuovo:** non toccano niente di quello che c'è già
 - **Nuovo: carosello Zenzerino**: 6 pagine (copertina della caccia, le tre versioni di Zenzerino in foto, Angela a colori, "Come si fa").
 - **Nuovo: post giostra dei cavalli**: un post come quello della pista. Se nel file manca l'illustrazione della giostra, la aggiunge in fondo alla pagina Componenti.
 - **Nuovo: carosello sabato 12 dicembre**: copertina, pomeriggio dei bambini (dalle 15.00), concerto di Natale (ore 17.00) con il logo dell'Orchestra di Fiati della Livenza in una casella bianca.
-- **Nuovo: caroselli dei giorni (6, 8, 19, 20, 23, 24)**: un carosello per giorno, ognuno nella sua pagina "Motta Natalè · <giorno>". Se la pagina c'è già, il carosello va sotto quello che contiene. I testi sono in `figma/sorgente/giorni.json`.
+- **Nuovo: caroselli dei giorni (6, 8, 19, 20, 23, 24)**: un carosello per giorno, ognuno nella sua pagina "Motta Natalè · <giorno>". Se la pagina c'è già, il carosello va sotto quello che contiene. I testi sono in `figma/sorgente/giorni.json`, tranne il 24, che è `GIORNO_24` in `figma/sorgente/code.template.js`.
 - **Nuovo: carosello sabato 19 dicembre (con il fuoco)**: solo il carosello del 19, con la tessera del fuoco nella pagina dello spettacolo. Serve se hai già creato i giorni prima che ci fosse il simbolo. Se nel file manca la tessera, la aggiunge in fondo alla pagina Componenti.
 - **Nuovo: carosello mercoledì 23 dicembre (con il percorso)**: come sopra, per il 23, con la pagina delle tappe.
-- **Nuovo: carosello giovedì 24 dicembre (con Babbo Natale)**: come sopra, per il 24, con la tessera di Babbo Natale che scende nella pagina della discesa.
+- **Nuovo: carosello giovedì 24 dicembre (la Vigilia)**: il carosello della Vigilia in Piazza Luzzatti (copertina e cinque attività, casella del giorno a sinistra e marchio a destra) e la storia del 24.
 - **Nuovo: copertine delle storie in evidenza**: le 12 copertine 1080×1080, una per giorno del programma, nella pagina "Motta Natalè · Storie in evidenza" (due righe da sei). Se la pagina c'è già, vanno sotto. Per esportarle: PNG, 1x.
 
 ## I 40 negozi (pagina Botteghe)

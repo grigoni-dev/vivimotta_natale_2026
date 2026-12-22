@@ -61,6 +61,8 @@ body:has(.foglio:target){padding:0;background:none}
 /* Pagine interne: casella del giorno in alto a destra, ora e testo in un blocco centrato tra l'elemento in alto e il piede. */
 .cg .giorno{right:var(--mezza);top:54px;width:135px;height:135px;flex-direction:column}
 .cg .giorno .m{position:static;margin-bottom:6px}
+.cg.scambiata .giorno{right:auto;left:var(--mezza);top:41px}
+.cg.scambiata .marchio{left:808px;top:85px;width:187px}
 .cg .blocco{left:var(--mezza);top:380px;bottom:140px;width:945px;display:flex;flex-direction:column;justify-content:center;gap:44px}
 .cg .ora{display:flex;align-items:baseline;gap:22px}
 .cg .ora em{font-family:var(--font-numeri);font-style:italic;font-weight:500;font-size:60px;color:var(--ocra)}

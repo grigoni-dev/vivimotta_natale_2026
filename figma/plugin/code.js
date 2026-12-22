@@ -458,17 +458,24 @@ async function panettone(storia) {
   return f;
 }
 
-async function storia() {
-  const [w, h] = STORIA; const f = cornice("Storia · 1080×1920", w, h); await colora(f, "verde-loggia");
+const STORIA_5 = { nome: "Storia", numero: 5, titolo: "Luci accese,\npista aperta", corpo: "Musica, pattinaggio gratuito, Babbo Natale e il presepe.", info: "Sabato 5 dicembre · [luogo]" };
+const STORIA_24 = {
+  nome: "Storia (24 dicembre)", numero: 24, corpoNumero: 600, corpoTitolo: 88, corpoInfo: 32,
+  titolo: "La Vigilia di Natale", frase: "con il pomeriggio della Pro Loco",
+  corpo: "Mercatini tutto il giorno. 14.30 Mistero di Natale, 15.00 concerto, 15.30 Babbo Natale con la slitta, 17.30 spettacolo di fuoco.", info: "Giovedì 24 dicembre · Piazza Luzzatti",
+};
+async function storia(s) {
+  const [w, h] = STORIA; const f = cornice(`${s.nome} · 1080×1920`, w, h); await colora(f, "verde-loggia");
   istanza(f, C["marchio-panna-ocra"], 405, 240, 270, "Marchio");
   await testo(f, "Oggi", "oggi è il", "frase", "panna", 0, 406, w, { align: "CENTER", size: 60 });
   const a = await arco(f, "Arco del giorno (colore fisso del giorno)", 120, 480, 840, 720, "rosso");
-  const num = await testo(a, "Numero del giorno", "5", "numero-arco", "panna", 0, 0, 840, { align: "CENTER", size: 780 });
-  num.y = 720 - num.height + 28;
-  const t1 = await testo(f, "Titolo", "Luci accese,\npista aperta", "titolo-l", "panna", 120, 0, 840);
-  const t2 = await testo(f, "Descrizione", "Musica, pattinaggio gratuito, Babbo Natale e il presepe.", "corpo", "panna", 120, 0, 840);
-  const t3 = await testo(f, "Data e luogo", "Sabato 5 dicembre · [luogo]", "info", "ocra", 120, 0, 840);
-  impila([t1, t2, t3], 1236, [16, 18]);
+  const num = await testo(a, "Numero del giorno", String(s.numero), "numero-arco", "panna", 0, 0, 840, { align: "CENTER", size: s.corpoNumero || 780 });
+  num.y = 720 - num.height + (s.corpoNumero || 780) * 0.036;
+  const t1 = await testo(f, "Titolo", s.titolo, "titolo-l", "panna", 120, 0, 840, s.corpoTitolo ? { size: s.corpoTitolo } : {});
+  const fr = s.frase ? await testo(f, "Frase", s.frase, "frase", "ocra", 120, 0, 840) : null;
+  const t2 = await testo(f, "Descrizione", s.corpo, "corpo", "panna", 120, 0, 840);
+  const t3 = await testo(f, "Data e luogo", s.info, "info", "ocra", 120, 0, 840, s.corpoInfo ? { size: s.corpoInfo } : {});
+  if (fr) impila([t1, fr, t2, t3], 1236, [16, 16, 22]); else impila([t1, t2, t3], 1236, [16, 18]);
   return f;
 }
 
@@ -589,7 +596,8 @@ async function main() {
   for (const p of await caroselloGiorno(PUSH_DAY)) cornici.push(p);
   for (const p of await caroselloGiorno(GIORNO_12)) cornici.push(p);
   for (const p of await caroselloGiorno(GIORNO_24)) cornici.push(p);
-  cornici.push(await storia());
+  cornici.push(await storia(STORIA_5));
+  cornici.push(await storia(STORIA_24));
   cornici.push(await pista());
   for (const b of await botteghe()) cornici.push(b);
   cornici.push(await sponsor());

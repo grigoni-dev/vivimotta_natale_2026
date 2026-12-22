@@ -359,4 +359,5 @@ Nuovo carosello di sei pagine (`pagine/CaroselloPushDay.html`, regole in `design
   - Il pomeriggio della Pro Loco è citato in copertina.
   - Casella del giorno a sinistra e marchio a destra, come nelle grafiche del 19 e del 20 (`testata: "casella-marchio"`).
 - **Programma e locandina:** aggiornata la riga del 24; tolto il concerto di Evoluzione Musica dal 20, perché spostato. PDF della locandina riesportato.
-- **Plugin Figma:** aggiunto il carosello del 24 (`GIORNO_24`), ora 29 template. Provato su un Figma simulato, non nell'app vera.
+- **Plugin Figma:** aggiunto il carosello del 24 e la storia del 24 (`GIORNO_24`, `STORIA_24`), ora 30 template. Provato su un Figma simulato, non nell'app vera.
+- **Storia del 24** (`pagine/Storia-24.html`, PNG in `post/2026-12-24-vigilia-storia.png`): da pubblicare la mattina della Vigilia, con gli orari in una sola frase e la fascia in basso libera per lo sticker.
